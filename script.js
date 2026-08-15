@@ -529,3 +529,637 @@ function repairUserData() {
 
 
 repairUserData();
+/* =========================================
+   ZAIDORA — COURSE LESSON SYSTEM
+   ========================================= */
+
+const courseData = {
+
+    html: {
+
+        name: "HTML Fundamentals",
+
+        icon: "🌐",
+
+        description:
+        "Learn the foundation of modern websites.",
+
+        lessons: [
+
+            {
+                title: "Introduction to HTML",
+                description: "Understand what HTML is and how websites use it."
+            },
+
+            {
+                title: "HTML Document Structure",
+                description: "Learn DOCTYPE, html, head and body."
+            },
+
+            {
+                title: "Headings & Paragraphs",
+                description: "Create structured text content."
+            },
+
+            {
+                title: "Links & Images",
+                description: "Add links and images to webpages."
+            },
+
+            {
+                title: "Lists & Tables",
+                description: "Build useful lists and tables."
+            },
+
+            {
+                title: "Forms",
+                description: "Learn basic HTML form elements."
+            },
+
+            {
+                title: "Semantic HTML",
+                description: "Use meaningful HTML5 elements."
+            },
+
+            {
+                title: "HTML Mini Project",
+                description: "Build your first structured webpage."
+            }
+
+        ]
+
+    },
+
+
+    css: {
+
+        name: "CSS Mastery",
+
+        icon: "🎨",
+
+        description:
+        "Create beautiful and responsive designs.",
+
+        lessons: [
+
+            {
+                title: "Introduction to CSS",
+                description: "Understand how CSS styles webpages."
+            },
+
+            {
+                title: "Selectors",
+                description: "Learn element, class and ID selectors."
+            },
+
+            {
+                title: "Colors & Backgrounds",
+                description: "Style your website visually."
+            },
+
+            {
+                title: "Box Model",
+                description: "Understand margin, border, padding and content."
+            },
+
+            {
+                title: "Flexbox",
+                description: "Create flexible layouts."
+            },
+
+            {
+                title: "CSS Grid",
+                description: "Build powerful two-dimensional layouts."
+            },
+
+            {
+                title: "Responsive Design",
+                description: "Make websites work on mobile devices."
+            },
+
+            {
+                title: "CSS Mini Project",
+                description: "Create a premium responsive webpage."
+            }
+
+        ]
+
+    },
+
+
+    python: {
+
+        name: "Python Basics",
+
+        icon: "🐍",
+
+        description:
+        "Start programming with Python step by step.",
+
+        lessons: [
+
+            {
+                title: "Introduction to Python",
+                description: "Understand Python and programming basics."
+            },
+
+            {
+                title: "Variables",
+                description: "Store and work with information."
+            },
+
+            {
+                title: "Data Types",
+                description: "Learn strings, numbers and booleans."
+            },
+
+            {
+                title: "Conditions",
+                description: "Make decisions using if statements."
+            },
+
+            {
+                title: "Loops",
+                description: "Repeat tasks using loops."
+            },
+
+            {
+                title: "Functions",
+                description: "Create reusable blocks of code."
+            },
+
+            {
+                title: "Lists & Dictionaries",
+                description: "Work with useful Python collections."
+            },
+
+            {
+                title: "Python Mini Project",
+                description: "Build your first Python project."
+            }
+
+        ]
+
+    },
+
+
+    web: {
+
+        name: "Web Development",
+
+        icon: "💻",
+
+        description:
+        "Build complete websites step by step.",
+
+        lessons: [
+
+            {
+                title: "How Websites Work",
+                description: "Understand browsers, servers and websites."
+            },
+
+            {
+                title: "HTML + CSS",
+                description: "Combine structure and design."
+            },
+
+            {
+                title: "JavaScript Basics",
+                description: "Add interaction to websites."
+            },
+
+            {
+                title: "DOM",
+                description: "Control webpage elements with JavaScript."
+            },
+
+            {
+                title: "Local Storage",
+                description: "Save data inside the browser."
+            },
+
+            {
+                title: "Responsive Websites",
+                description: "Build mobile-friendly websites."
+            },
+
+            {
+                title: "Website Project",
+                description: "Build a complete website."
+            },
+
+            {
+                title: "Final Challenge",
+                description: "Complete your web development challenge."
+            }
+
+        ]
+
+    }
+
+};
+
+
+/* ---------- COURSE PROGRESS STORAGE ---------- */
+
+function getLessonProgress(){
+
+    const saved =
+        localStorage.getItem(
+            "zaidoraLessonProgress"
+        );
+
+    if(!saved){
+
+        return {};
+
+    }
+
+    try{
+
+        return JSON.parse(saved);
+
+    }catch(error){
+
+        return {};
+
+    }
+
+}
+
+
+/* ---------- OPEN COURSE ---------- */
+
+function openCourse(courseId){
+
+    const course =
+        courseData[courseId];
+
+    if(!course) return;
+
+
+    document
+        .querySelectorAll(".course-select")
+        .forEach(button => {
+
+            button.classList.remove("active");
+
+        });
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".course-select"
+        );
+
+
+    const index =
+        Object.keys(courseData)
+        .indexOf(courseId);
+
+
+    if(buttons[index]){
+
+        buttons[index]
+            .classList.add("active");
+
+    }
+
+
+    setText(
+        "lessonCourseName",
+        course.name
+    );
+
+
+    setText(
+        "lessonIcon",
+        course.icon
+    );
+
+
+    setText(
+        "lessonCourseDescription",
+        course.description
+    );
+
+
+    renderLessons(courseId);
+
+}
+
+
+/* ---------- RENDER LESSONS ---------- */
+
+function renderLessons(courseId){
+
+    const course =
+        courseData[courseId];
+
+    const progressData =
+        getLessonProgress();
+
+    const completed =
+        progressData[courseId] || [];
+
+
+    const list =
+        document.getElementById(
+            "lessonsList"
+        );
+
+
+    if(!list) return;
+
+
+    list.innerHTML = "";
+
+
+    course.lessons.forEach(
+        (lesson,index) => {
+
+            const isCompleted =
+                completed.includes(index);
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "lesson-item" +
+                (
+                    isCompleted
+                    ? " completed"
+                    : ""
+                );
+
+
+            item.innerHTML = `
+
+                <div class="lesson-number">
+                    ${
+                        isCompleted
+                        ? "✓"
+                        : index + 1
+                    }
+                </div>
+
+                <div class="lesson-info">
+
+                    <h4>
+                        ${lesson.title}
+                    </h4>
+
+                    <p>
+                        ${lesson.description}
+                    </p>
+
+                </div>
+
+                <button
+                    class="complete-btn"
+                    onclick="toggleLesson(
+                        '${courseId}',
+                        ${index}
+                    )">
+
+                    ${
+                        isCompleted
+                        ? "✓ Completed"
+                        : "Complete"
+                    }
+
+                </button>
+
+            `;
+
+
+            list.appendChild(item);
+
+        }
+    );
+
+
+    updateLessonProgress(courseId);
+
+}
+
+
+/* ---------- COMPLETE / UNCOMPLETE ---------- */
+
+function toggleLesson(
+    courseId,
+    lessonIndex
+){
+
+    const progress =
+        getLessonProgress();
+
+
+    if(!progress[courseId]){
+
+        progress[courseId] = [];
+
+    }
+
+
+    const position =
+        progress[courseId]
+        .indexOf(lessonIndex);
+
+
+    if(position === -1){
+
+        progress[courseId]
+            .push(lessonIndex);
+
+    }else{
+
+        progress[courseId]
+            .splice(position,1);
+
+    }
+
+
+    localStorage.setItem(
+        "zaidoraLessonProgress",
+        JSON.stringify(progress)
+    );
+
+
+    renderLessons(courseId);
+
+
+    updateOverallFromLessons();
+
+}
+
+
+/* ---------- LESSON PROGRESS ---------- */
+
+function updateLessonProgress(courseId){
+
+    const course =
+        courseData[courseId];
+
+    const progress =
+        getLessonProgress();
+
+
+    const completed =
+        progress[courseId]
+        ? progress[courseId].length
+        : 0;
+
+
+    const total =
+        course.lessons.length;
+
+
+    const percent =
+        Math.round(
+            (completed / total) * 100
+        );
+
+
+    const fill =
+        document.getElementById(
+            "lessonProgressFill"
+        );
+
+
+    const number =
+        document.getElementById(
+            "lessonPercent"
+        );
+
+
+    if(fill){
+
+        setTimeout(function(){
+
+            fill.style.width =
+                percent + "%";
+
+        },100);
+
+    }
+
+
+    if(number){
+
+        number.textContent =
+            percent + "%";
+
+    }
+
+}
+
+
+/* ---------- UPDATE MAIN PROGRESS ---------- */
+
+function updateOverallFromLessons(){
+
+    const progress =
+        getLessonProgress();
+
+
+    let totalCompleted = 0;
+
+    let totalLessons = 0;
+
+
+    Object.keys(courseData)
+    .forEach(courseId => {
+
+        totalLessons +=
+            courseData[
+                courseId
+            ].lessons.length;
+
+
+        if(progress[courseId]){
+
+            totalCompleted +=
+                progress[courseId].length;
+
+        }
+
+    });
+
+
+    const percent =
+        Math.round(
+            (totalCompleted /
+            totalLessons) * 100
+        );
+
+
+    const saved =
+        localStorage.getItem(
+            "zaidoraUser"
+        );
+
+
+    if(saved){
+
+        try{
+
+            const user =
+                JSON.parse(saved);
+
+
+            user.progress =
+                percent;
+
+
+            user.courses =
+                user.courses ||
+                defaultCourses;
+
+
+            localStorage.setItem(
+                "zaidoraUser",
+                JSON.stringify(user)
+            );
+
+
+            updateOverallProgress(user);
+
+            updateAchievements(user);
+
+        }catch(error){
+
+            console.log(
+                "Progress update error."
+            );
+
+        }
+
+    }
+
+}
+
+
+/* ---------- INITIAL COURSE ---------- */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        if(
+            document.getElementById(
+                "lessonsList"
+            )
+        ){
+
+            openCourse("html");
+
+        }
+
+    }
+);
