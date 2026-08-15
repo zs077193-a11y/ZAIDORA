@@ -1,805 +1,692 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>ZAIDORA | Learn • Grow • Achieve</title>
 
 <meta name="description"
-content="ZAIDORA premium learning platform with courses, lessons, progress and achievements.">
+content="ZAIDORA premium learning platform. Learn coding, track progress and achieve your goals.">
 
 <style>
-
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,Helvetica,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Arial,sans-serif;
 }
 
 :root{
---bg:#050713;
---card:rgba(255,255,255,.07);
---border:rgba(255,255,255,.13);
---cyan:#00e5ff;
---purple:#8b5cf6;
---pink:#ec4899;
---green:#22c55e;
---muted:#9298a8;
+    --bg:#050713;
+    --card:rgba(255,255,255,.065);
+    --border:rgba(255,255,255,.12);
+    --text:#fff;
+    --muted:#9298a8;
+    --cyan:#00e5ff;
+    --purple:#8b5cf6;
+    --pink:#ec4899;
+    --green:#22c55e;
 }
 
 body{
-min-height:100vh;
-color:white;
-background:
-radial-gradient(circle at 10% 10%,rgba(0,229,255,.13),transparent 28%),
-radial-gradient(circle at 90% 20%,rgba(139,92,246,.16),transparent 30%),
-radial-gradient(circle at 50% 100%,rgba(236,72,153,.10),transparent 35%),
-var(--bg);
-overflow-x:hidden;
+    min-height:100vh;
+    color:var(--text);
+    background:
+    radial-gradient(circle at 10% 10%,rgba(0,229,255,.13),transparent 28%),
+    radial-gradient(circle at 90% 20%,rgba(139,92,246,.15),transparent 30%),
+    radial-gradient(circle at 50% 100%,rgba(236,72,153,.10),transparent 35%),
+    var(--bg);
+    overflow-x:hidden;
 }
 
-/* BACKGROUND */
-
-.background{
-position:fixed;
-inset:0;
-z-index:-1;
-overflow:hidden;
+button,input,select{
+    font:inherit;
 }
 
-.orb{
-position:absolute;
-width:250px;
-height:250px;
-border-radius:50%;
-filter:blur(90px);
-opacity:.2;
-animation:float 9s ease-in-out infinite alternate;
+button{
+    cursor:pointer;
+}
+
+.bg-orb{
+    position:fixed;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.16;
+    z-index:-1;
+    animation:float 9s infinite alternate ease-in-out;
 }
 
 .orb1{
-background:var(--cyan);
-left:-100px;
-top:15%;
+    background:var(--cyan);
+    left:-100px;
+    top:15%;
 }
 
 .orb2{
-background:var(--purple);
-right:-100px;
-top:50%;
-animation-delay:2s;
+    background:var(--purple);
+    right:-100px;
+    top:45%;
+    animation-delay:2s;
 }
 
 .orb3{
-background:var(--pink);
-left:40%;
-bottom:-150px;
-animation-delay:4s;
+    background:var(--pink);
+    left:40%;
+    bottom:-150px;
+    animation-delay:4s;
 }
 
 @keyframes float{
-from{
-transform:translateY(0) scale(1);
-}
-to{
-transform:translateY(-50px) scale(1.15);
-}
+    from{transform:translateY(0) scale(1)}
+    to{transform:translateY(-50px) scale(1.15)}
 }
 
 /* HEADER */
 
 header{
-position:sticky;
-top:0;
-z-index:50;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:18px 6%;
-background:rgba(5,7,19,.72);
-backdrop-filter:blur(20px);
-border-bottom:1px solid rgba(255,255,255,.07);
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 6%;
+    background:rgba(5,7,19,.72);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.07);
 }
 
 .logo{
-font-size:27px;
-font-weight:900;
-letter-spacing:2px;
-background:linear-gradient(
-90deg,
-var(--cyan),
-var(--purple),
-var(--pink)
-);
--webkit-background-clip:text;
-color:transparent;
+    font-size:26px;
+    font-weight:900;
+    letter-spacing:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+    -webkit-background-clip:text;
+    color:transparent;
 }
 
-.logo small{
-display:block;
-font-size:9px;
-letter-spacing:4px;
-color:#777;
-margin-top:3px;
+.logo span{
+    display:block;
+    font-size:8px;
+    letter-spacing:4px;
+    color:#777;
+    margin-top:3px;
 }
 
 .online{
-display:flex;
-align-items:center;
-gap:8px;
-font-size:12px;
-color:#aaa;
+    display:flex;
+    gap:8px;
+    align-items:center;
+    color:#999;
+    font-size:11px;
 }
 
 .online-dot{
-width:8px;
-height:8px;
-border-radius:50%;
-background:var(--green);
-box-shadow:0 0 12px var(--green);
-animation:pulse 1.5s infinite;
-}
-
-@keyframes pulse{
-50%{
-opacity:.35;
-transform:scale(.7);
-}
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 14px var(--green);
 }
 
 /* MAIN */
 
 .container{
-width:min(1100px,92%);
-margin:40px auto;
+    width:min(1100px,92%);
+    margin:40px auto;
 }
 
 /* LOGIN */
 
 .login{
-max-width:520px;
-margin:40px auto;
-padding:38px;
-border-radius:28px;
-background:var(--card);
-border:1px solid var(--border);
-backdrop-filter:blur(25px);
-box-shadow:0 30px 90px rgba(0,0,0,.45);
+    max-width:520px;
+    margin:30px auto;
+    padding:38px;
+    border-radius:28px;
+    background:var(--card);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+    box-shadow:0 30px 90px rgba(0,0,0,.45);
 }
 
 .badge{
-display:inline-block;
-padding:7px 13px;
-border-radius:30px;
-font-size:10px;
-letter-spacing:1px;
-color:#65efff;
-background:rgba(0,229,255,.08);
-border:1px solid rgba(0,229,255,.25);
-margin-bottom:18px;
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:30px;
+    color:#65efff;
+    background:rgba(0,229,255,.08);
+    border:1px solid rgba(0,229,255,.22);
+    font-size:10px;
+    letter-spacing:1px;
+    margin-bottom:16px;
 }
 
 .login h1{
-font-size:37px;
-margin-bottom:10px;
+    font-size:36px;
+    margin-bottom:10px;
 }
 
-.login-text{
-color:var(--muted);
-line-height:1.6;
-margin-bottom:25px;
+.login p{
+    color:var(--muted);
+    line-height:1.6;
+    margin-bottom:24px;
 }
 
 .group{
-margin-bottom:16px;
+    margin-bottom:15px;
 }
 
 label{
-display:block;
-font-size:13px;
-color:#ccc;
-margin-bottom:7px;
+    display:block;
+    font-size:12px;
+    color:#ccc;
+    margin-bottom:7px;
 }
 
 input,
 select{
-width:100%;
-padding:14px;
-border-radius:13px;
-border:1px solid var(--border);
-background:rgba(255,255,255,.055);
-color:white;
-outline:none;
-transition:.3s;
+    width:100%;
+    padding:14px;
+    border-radius:13px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+    color:white;
+    outline:none;
 }
 
 select option{
-color:#111;
+    color:#111;
 }
 
 input:focus,
 select:focus{
-border-color:var(--cyan);
-box-shadow:0 0 20px rgba(0,229,255,.12);
+    border-color:var(--cyan);
+    box-shadow:0 0 20px rgba(0,229,255,.12);
 }
 
 .primary{
-width:100%;
-padding:15px;
-border:0;
-border-radius:14px;
-font-weight:800;
-font-size:15px;
-cursor:pointer;
-color:#031015;
-background:linear-gradient(
-90deg,
-var(--cyan),
-#818cf8
-);
-box-shadow:0 12px 30px rgba(0,229,255,.2);
-transition:.3s;
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:14px;
+    background:linear-gradient(90deg,var(--cyan),#818cf8);
+    color:#031015;
+    font-weight:900;
+    transition:.3s;
 }
 
 .primary:hover{
-transform:translateY(-2px);
+    transform:translateY(-2px);
 }
 
 .note{
-text-align:center;
-font-size:11px;
-color:#666;
-margin-top:14px;
+    text-align:center;
+    color:#666;
+    font-size:10px;
+    margin-top:12px;
 }
 
 /* DASHBOARD */
 
 .dashboard{
-display:none;
-animation:show .7s ease;
+    display:none;
+    animation:appear .7s ease;
 }
 
-@keyframes show{
-from{
-opacity:0;
-transform:translateY(20px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-margin-bottom:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
 }
 
 .welcome{
-font-size:13px;
-color:#888;
+    color:#888;
+    font-size:13px;
 }
 
 .username{
-font-size:38px;
-font-weight:900;
-margin-top:5px;
+    font-size:38px;
+    font-weight:900;
+    margin-top:4px;
 }
 
 .logout{
-padding:11px 18px;
-border-radius:12px;
-border:1px solid var(--border);
-background:rgba(255,255,255,.05);
-color:white;
-cursor:pointer;
+    padding:11px 18px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+    color:white;
 }
 
-/* SECTION */
+/* SECTIONS */
 
 .section-title{
-font-size:21px;
-margin:28px 0 14px;
+    margin:28px 0 14px;
+    font-size:21px;
 }
 
 /* PROFILE */
 
 .profile{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:12px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
 }
 
 .info{
-padding:17px;
-border-radius:17px;
-background:var(--card);
-border:1px solid var(--border);
+    padding:17px;
+    border-radius:17px;
+    background:var(--card);
+    border:1px solid var(--border);
 }
 
 .info small{
-display:block;
-color:#777;
-font-size:10px;
-margin-bottom:7px;
+    display:block;
+    color:#777;
+    font-size:9px;
+    margin-bottom:7px;
 }
 
 .info strong{
-font-size:14px;
-word-break:break-word;
+    font-size:13px;
+    word-break:break-word;
 }
 
 /* PROGRESS */
 
 .progress-card{
-padding:25px;
-border-radius:22px;
-background:
-linear-gradient(
-135deg,
-rgba(0,229,255,.08),
-rgba(139,92,246,.10)
-);
-border:1px solid var(--border);
+    padding:25px;
+    border-radius:22px;
+    background:linear-gradient(
+        135deg,
+        rgba(0,229,255,.08),
+        rgba(139,92,246,.1)
+    );
+    border:1px solid var(--border);
 }
 
 .progress-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
 }
 
 .progress-top h2{
-font-size:19px;
+    font-size:18px;
 }
 
 .percent{
-font-size:29px;
-font-weight:900;
-color:#65efff;
+    font-size:29px;
+    font-weight:900;
+    color:#65efff;
 }
 
 .bar{
-height:12px;
-border-radius:20px;
-background:rgba(255,255,255,.07);
-overflow:hidden;
+    height:11px;
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    overflow:hidden;
 }
 
 .fill{
-width:0;
-height:100%;
-border-radius:20px;
-background:linear-gradient(
-90deg,
-var(--cyan),
-var(--purple),
-var(--pink)
-);
-box-shadow:0 0 18px rgba(0,229,255,.4);
-transition:1.5s;
+    width:0;
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--purple),
+        var(--pink)
+    );
+    transition:1s;
 }
 
 .caption{
-font-size:12px;
-color:#888;
-margin-top:12px;
+    margin-top:10px;
+    color:#888;
+    font-size:11px;
 }
 
-/* COURSES */
+/* COURSE BUTTONS */
 
-.courses{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
-}
-
-.course{
-padding:22px;
-border-radius:20px;
-background:var(--card);
-border:1px solid var(--border);
-transition:.3s;
-}
-
-.course:hover{
-transform:translateY(-5px);
-border-color:rgba(0,229,255,.3);
-}
-
-.course-icon{
-width:45px;
-height:45px;
-display:grid;
-place-items:center;
-border-radius:14px;
-background:rgba(255,255,255,.07);
-font-size:22px;
-margin-bottom:14px;
-}
-
-.course h3{
-margin-bottom:7px;
-}
-
-.course p{
-font-size:12px;
-color:#888;
-line-height:1.5;
-margin-bottom:15px;
-}
-
-.course-bar{
-height:7px;
-border-radius:20px;
-background:rgba(255,255,255,.07);
-overflow:hidden;
-}
-
-.course-fill{
-height:100%;
-border-radius:20px;
-background:linear-gradient(
-90deg,
-var(--cyan),
-var(--purple)
-);
-}
-
-.course-meta{
-display:flex;
-justify-content:space-between;
-font-size:11px;
-color:#888;
-margin-top:8px;
-}
-
-/* LESSON CENTER */
-
-.lesson-selector{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:12px;
-margin-bottom:15px;
+.course-buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
 }
 
 .course-btn{
-padding:14px 10px;
-border-radius:14px;
-border:1px solid var(--border);
-background:var(--card);
-color:white;
-cursor:pointer;
-font-weight:700;
-transition:.3s;
+    padding:15px 10px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+    font-weight:800;
+    transition:.3s;
 }
 
 .course-btn:hover{
-transform:translateY(-3px);
+    transform:translateY(-3px);
 }
 
 .course-btn.active{
-border-color:rgba(0,229,255,.45);
-background:rgba(0,229,255,.12);
-color:#65efff;
+    color:#65efff;
+    border-color:rgba(0,229,255,.4);
+    background:rgba(0,229,255,.1);
 }
 
-.lesson-panel{
-padding:25px;
-border-radius:22px;
-background:var(--card);
-border:1px solid var(--border);
+/* COURSE */
+
+.course-box{
+    margin-top:15px;
+    padding:25px;
+    border-radius:23px;
+    background:var(--card);
+    border:1px solid var(--border);
 }
 
-.lesson-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
+.course-head{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:center;
 }
 
-.lesson-icon{
-font-size:30px;
-margin-bottom:10px;
+.course-icon{
+    font-size:32px;
+    margin-bottom:10px;
 }
 
-.lesson-head h3{
-font-size:22px;
-margin-bottom:6px;
+.course-head h2{
+    margin-bottom:6px;
 }
 
-.lesson-head p{
-font-size:12px;
-color:#888;
+.course-head p{
+    color:#888;
+    font-size:12px;
 }
 
-.lesson-percent{
-font-size:29px;
-font-weight:900;
-color:#65efff;
+.course-percent{
+    font-size:30px;
+    font-weight:900;
+    color:#65efff;
 }
 
-.lesson-bar{
-height:9px;
-border-radius:20px;
-background:rgba(255,255,255,.07);
-overflow:hidden;
-margin:20px 0;
+.course-progress{
+    height:9px;
+    margin:20px 0;
+    background:rgba(255,255,255,.07);
+    border-radius:20px;
+    overflow:hidden;
 }
 
-.lesson-fill{
-width:0;
-height:100%;
-border-radius:20px;
-background:linear-gradient(
-90deg,
-var(--cyan),
-var(--purple),
-var(--pink)
-);
-transition:1s;
+.course-progress-fill{
+    width:0;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--purple),
+        var(--pink)
+    );
+    transition:1s;
 }
 
-.lessons{
-display:grid;
-gap:10px;
-}
+/* LESSON */
 
-.lesson{
-display:flex;
-align-items:center;
-gap:13px;
-padding:16px;
-border-radius:15px;
-background:rgba(255,255,255,.035);
-border:1px solid rgba(255,255,255,.07);
+.lesson-card{
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);
 }
 
 .lesson-number{
-width:35px;
-height:35px;
-display:grid;
-place-items:center;
-border-radius:11px;
-background:rgba(255,255,255,.07);
-color:#aaa;
-font-size:12px;
-font-weight:bold;
+    color:#65efff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:10px;
 }
 
-.lesson-info{
-flex:1;
+.lesson-card h2{
+    font-size:25px;
+    margin-bottom:12px;
 }
 
-.lesson-info h4{
-font-size:14px;
-margin-bottom:4px;
+.lesson-content{
+    color:#b4b8c5;
+    font-size:14px;
+    line-height:1.8;
 }
 
-.lesson-info p{
-font-size:11px;
-color:#777;
+.lesson-content strong{
+    color:white;
 }
 
-.complete{
-padding:9px 13px;
-border-radius:10px;
-border:1px solid rgba(0,229,255,.25);
-background:rgba(0,229,255,.07);
-color:#65efff;
-cursor:pointer;
-font-size:11px;
-font-weight:bold;
+.example{
+    margin-top:18px;
+    padding:18px;
+    border-radius:15px;
+    background:#03050c;
+    border:1px solid rgba(0,229,255,.15);
+    overflow:auto;
 }
 
-.lesson.completed{
-border-color:rgba(34,197,94,.25);
+.example pre{
+    color:#9defff;
+    font-family:monospace;
+    font-size:13px;
+    white-space:pre-wrap;
 }
 
-.lesson.completed .lesson-number{
-background:rgba(34,197,94,.12);
-color:#4ade80;
+.lesson-actions{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:20px;
 }
 
-.lesson.completed .complete{
-color:#4ade80;
-border-color:rgba(34,197,94,.25);
-background:rgba(34,197,94,.08);
+.action-btn{
+    padding:12px 17px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+    color:white;
 }
 
-/* MILESTONES */
-
-.milestones{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:15px;
+.complete-btn{
+    padding:12px 18px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(90deg,var(--cyan),var(--purple));
+    color:#061017;
+    font-weight:900;
 }
 
-.milestone{
-padding:20px;
-border-radius:19px;
-background:var(--card);
-border:1px solid var(--border);
+/* COURSE LIST */
+
+.course-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
 }
 
-.milestone-icon{
-font-size:28px;
-margin-bottom:10px;
+.mini-course{
+    padding:21px;
+    border-radius:19px;
+    background:var(--card);
+    border:1px solid var(--border);
 }
 
-.milestone h3{
-font-size:15px;
-margin-bottom:6px;
+.mini-icon{
+    font-size:25px;
+    margin-bottom:10px;
 }
 
-.milestone p{
-font-size:12px;
-line-height:1.5;
-color:#888;
+.mini-course h3{
+    margin-bottom:6px;
+}
+
+.mini-course p{
+    color:#888;
+    font-size:12px;
+    line-height:1.5;
 }
 
 /* ACHIEVEMENTS */
 
 .achievements{
-display:flex;
-gap:14px;
-overflow-x:auto;
-padding-bottom:8px;
+    display:flex;
+    gap:13px;
+    overflow-x:auto;
 }
 
 .achievement{
-min-width:160px;
-padding:20px;
-text-align:center;
-border-radius:19px;
-background:var(--card);
-border:1px solid var(--border);
+    min-width:155px;
+    padding:20px;
+    text-align:center;
+    border-radius:19px;
+    background:var(--card);
+    border:1px solid var(--border);
 }
 
 .achievement-icon{
-font-size:34px;
-margin-bottom:9px;
+    font-size:32px;
+    margin-bottom:8px;
 }
 
 .achievement h3{
-font-size:14px;
+    font-size:14px;
 }
 
 .achievement p{
-font-size:11px;
-color:#777;
-margin-top:5px;
+    margin-top:5px;
+    color:#777;
+    font-size:10px;
+}
+
+.achievement.unlocked{
+    border-color:rgba(0,229,255,.35);
+    box-shadow:0 0 25px rgba(0,229,255,.07);
 }
 
 /* FOOTER */
 
 footer{
-text-align:center;
-font-size:11px;
-color:#555;
-padding:40px 10px 25px;
+    text-align:center;
+    color:#555;
+    font-size:10px;
+    padding:40px 10px 25px;
 }
 
 /* MOBILE */
 
 @media(max-width:850px){
 
-.profile{
-grid-template-columns:repeat(2,1fr);
-}
+    .profile{
+        grid-template-columns:repeat(2,1fr);
+    }
 
-.milestones{
-grid-template-columns:1fr;
-}
-
-.lesson-selector{
-grid-template-columns:repeat(2,1fr);
-}
+    .course-buttons{
+        grid-template-columns:repeat(2,1fr);
+    }
 
 }
 
 @media(max-width:600px){
 
-header{
-padding:16px 5%;
-}
+    header{
+        padding:16px 5%;
+    }
 
-.logo{
-font-size:22px;
-}
+    .container{
+        width:94%;
+        margin:25px auto;
+    }
 
-.online{
-font-size:10px;
-}
+    .login{
+        padding:25px 20px;
+    }
 
-.container{
-width:94%;
-margin:25px auto;
-}
+    .login h1{
+        font-size:29px;
+    }
 
-.login{
-padding:25px 20px;
-}
+    .top{
+        align-items:flex-start;
+        gap:15px;
+    }
 
-.login h1{
-font-size:29px;
-}
+    .username{
+        font-size:30px;
+    }
 
-.top{
-flex-direction:column;
-align-items:flex-start;
-}
+    .logout{
+        padding:9px 13px;
+    }
 
-.username{
-font-size:30px;
-}
+    .profile{
+        grid-template-columns:1fr;
+    }
 
-.logout{
-width:100%;
-}
+    .course-list{
+        grid-template-columns:1fr;
+    }
 
-.profile{
-grid-template-columns:1fr;
-}
+    .course-box,
+    .lesson-card{
+        padding:18px;
+    }
 
-.courses{
-grid-template-columns:1fr;
-}
+    .course-head{
+        align-items:flex-start;
+    }
 
-.progress-card,
-.lesson-panel{
-padding:19px;
-}
+    .lesson-card h2{
+        font-size:21px;
+    }
 
-.lesson-head{
-align-items:flex-start;
-}
+    .lesson-actions{
+        flex-direction:column;
+    }
 
-.lesson-percent{
-font-size:23px;
-}
-
-.lesson{
-flex-wrap:wrap;
-}
-
-.lesson-info{
-min-width:calc(100% - 50px);
-}
-
-.complete{
-margin-left:48px;
-}
+    .action-btn,
+    .complete-btn{
+        width:100%;
+    }
 
 }
-
 </style>
 </head>
 
-
 <body>
 
-<div class="background">
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
-</div>
-
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
 
 <header>
 
 <div class="logo">
 ZAIDORA
-<small>LEARN • GROW • ACHIEVE</small>
+<span>LEARN • GROW • ACHIEVE</span>
 </div>
 
 <div class="online">
@@ -821,114 +708,76 @@ Learning Online
 ✦ PREMIUM LEARNING
 </div>
 
-<h1>Welcome to ZAIDORA</h1>
+<h1>Welcome to ZAIDORA 👋</h1>
 
-<p class="login-text">
-Create your learner profile and start your learning journey.
+<p>
+Create your learner profile and begin your learning journey.
 </p>
 
-
-<form id="form">
+<form id="profileForm">
 
 <div class="group">
-
 <label>Full Name</label>
-
-<input
-id="name"
+<input id="name"
 type="text"
 placeholder="Enter your name"
 required>
-
 </div>
 
-
 <div class="group">
-
 <label>Mobile Number</label>
-
-<input
-id="mobile"
+<input id="mobile"
 type="tel"
 maxlength="10"
-placeholder="Enter 10-digit mobile number"
+placeholder="10-digit mobile number"
 required>
-
 </div>
 
-
 <div class="group">
-
 <label>Email</label>
-
-<input
-id="email"
+<input id="email"
 type="email"
 placeholder="Enter your email"
 required>
-
 </div>
 
-
 <div class="group">
-
 <label>Gender</label>
-
 <select id="gender" required>
-
-<option value="">
-Select gender
-</option>
-
+<option value="">Select gender</option>
 <option>Male</option>
 <option>Female</option>
 <option>Other</option>
 <option>Prefer not to say</option>
-
 </select>
-
 </div>
 
-
 <div class="group">
-
 <label>Age</label>
-
-<input
-id="age"
+<input id="age"
 type="number"
 min="13"
 max="100"
 placeholder="Enter your age"
 required>
-
 </div>
 
-
-<button
-class="primary"
-type="submit">
-
+<button class="primary">
 Enter My Dashboard →
-
 </button>
 
 </form>
 
-
 <div class="note">
-Your profile is saved locally in this browser.
+Your profile is saved locally on this browser.
 </div>
 
 </section>
 
 
-
 <!-- DASHBOARD -->
 
-<section
-class="dashboard"
-id="dashboard">
+<section class="dashboard" id="dashboard">
 
 
 <div class="top">
@@ -939,25 +788,17 @@ id="dashboard">
 Welcome back 👋
 </div>
 
-<div
-class="username"
-id="showName">
+<div class="username" id="showName">
 Student
 </div>
 
 </div>
 
-
-<button
-class="logout"
-onclick="logout()">
-
+<button class="logout" onclick="logout()">
 Logout
-
 </button>
 
 </div>
-
 
 
 <!-- PROFILE -->
@@ -965,7 +806,6 @@ Logout
 <h2 class="section-title">
 👤 My Profile
 </h2>
-
 
 <div class="profile">
 
@@ -997,13 +837,11 @@ Logout
 </div>
 
 
-
 <!-- OVERALL PROGRESS -->
 
 <h2 class="section-title">
 📊 Learning Progress
 </h2>
-
 
 <div class="progress-card">
 
@@ -1013,324 +851,176 @@ Logout
 <h2>Your Learning Journey</h2>
 
 <div class="caption">
-Keep learning and reach your next milestone 🚀
+Complete lessons to increase your progress 🚀
+</div>
 </div>
 
-</div>
-
-<div
-class="percent"
-id="percent">
+<div class="percent" id="overallPercent">
 0%
 </div>
 
 </div>
 
-
 <div class="bar">
-
-<div
-class="fill"
-id="fill">
+<div class="fill" id="overallFill"></div>
 </div>
 
 </div>
-
-</div>
-
 
 
 <!-- COURSES -->
 
 <h2 class="section-title">
-📚 My Courses
+📚 Choose Your Course
 </h2>
 
+<div class="course-buttons">
 
-<div class="courses">
-
-
-<div class="course">
-
-<div class="course-icon">
-🌐
-</div>
-
-<h3>
-HTML Fundamentals
-</h3>
-
-<p>
-Learn the foundation of modern websites.
-</p>
-
-<div class="course-bar">
-
-<div
-class="course-fill"
-style="width:75%">
-</div>
-
-</div>
-
-<div class="course-meta">
-<span>Progress</span>
-<span>75%</span>
-</div>
-
-</div>
-
-
-
-<div class="course">
-
-<div class="course-icon">
-🎨
-</div>
-
-<h3>
-CSS Mastery
-</h3>
-
-<p>
-Create beautiful and responsive designs.
-</p>
-
-<div class="course-bar">
-
-<div
-class="course-fill"
-style="width:55%">
-</div>
-
-</div>
-
-<div class="course-meta">
-<span>Progress</span>
-<span>55%</span>
-</div>
-
-</div>
-
-
-
-<div class="course">
-
-<div class="course-icon">
-🐍
-</div>
-
-<h3>
-Python Basics
-</h3>
-
-<p>
-Start programming with Python step by step.
-</p>
-
-<div class="course-bar">
-
-<div
-class="course-fill"
-style="width:35%">
-</div>
-
-</div>
-
-<div class="course-meta">
-<span>Progress</span>
-<span>35%</span>
-</div>
-
-</div>
-
-
-
-<div class="course">
-
-<div class="course-icon">
-💻
-</div>
-
-<h3>
-Web Development
-</h3>
-
-<p>
-Build complete websites and projects.
-</p>
-
-<div class="course-bar">
-
-<div
-class="course-fill"
-style="width:20%">
-</div>
-
-</div>
-
-<div class="course-meta">
-<span>Progress</span>
-<span>20%</span>
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- LESSON CENTER -->
-
-<h2 class="section-title">
-📖 Courses & Lessons
-</h2>
-
-
-<div class="lesson-selector">
-
-<button
-class="course-btn active"
+<button class="course-btn active"
 onclick="openCourse('html')">
 🌐 HTML
 </button>
 
-<button
-class="course-btn"
+<button class="course-btn"
 onclick="openCourse('css')">
 🎨 CSS
 </button>
 
-<button
-class="course-btn"
+<button class="course-btn"
 onclick="openCourse('python')">
 🐍 Python
 </button>
 
-<button
-class="course-btn"
+<button class="course-btn"
 onclick="openCourse('web')">
-💻 Web
+💻 Web Development
 </button>
 
 </div>
 
 
-<div class="lesson-panel">
+<!-- ACTIVE COURSE -->
 
+<div class="course-box">
 
-<div class="lesson-head">
+<div class="course-head">
 
 <div>
 
-<div
-class="lesson-icon"
-id="lessonIcon">
+<div class="course-icon" id="courseIcon">
 🌐
 </div>
 
-<h3 id="lessonTitle">
+<h2 id="courseName">
 HTML Fundamentals
-</h3>
+</h2>
 
-<p id="lessonDescription">
+<p id="courseDescription">
 Learn the foundation of modern websites.
 </p>
 
 </div>
 
-
-<div
-class="lesson-percent"
-id="lessonPercent">
+<div class="course-percent"
+id="coursePercent">
 0%
 </div>
 
 </div>
 
-
-<div class="lesson-bar">
-
-<div
-class="lesson-fill"
-id="lessonFill">
-</div>
-
+<div class="course-progress">
+<div class="course-progress-fill"
+id="courseFill"></div>
 </div>
 
 
-<div
-class="lessons"
-id="lessons">
+<!-- LESSON -->
+
+<div class="lesson-card">
+
+<div class="lesson-number"
+id="lessonNumber">
+LESSON 1
 </div>
 
-
-</div>
-
-
-
-<!-- MILESTONES -->
-
-<h2 class="section-title">
-🎯 Learning Milestones
+<h2 id="lessonTitle">
+Introduction to HTML
 </h2>
 
-
-<div class="milestones">
-
-
-<div class="milestone">
-
-<div class="milestone-icon">
-✅
+<div class="lesson-content"
+id="lessonContent">
 </div>
 
-<h3>
-Profile Created
-</h3>
+<div class="example">
+<pre id="lessonExample"></pre>
+</div>
 
+<div class="lesson-actions">
+
+<button class="action-btn"
+onclick="previousLesson()">
+← Previous
+</button>
+
+<button class="complete-btn"
+id="completeButton"
+onclick="completeCurrentLesson()">
+✓ Complete Lesson
+</button>
+
+<button class="action-btn"
+onclick="nextLesson()">
+Next →
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ALL COURSES -->
+
+<h2 class="section-title">
+🎓 Available Learning Paths
+</h2>
+
+<div class="course-list">
+
+<div class="mini-course">
+<div class="mini-icon">🌐</div>
+<h3>HTML Fundamentals</h3>
 <p>
-Your ZAIDORA learner profile is ready.
+Learn website structure from the basics to a mini project.
 </p>
-
 </div>
 
-
-<div class="milestone">
-
-<div class="milestone-icon">
-🚀
-</div>
-
-<h3>
-Keep Learning
-</h3>
-
+<div class="mini-course">
+<div class="mini-icon">🎨</div>
+<h3>CSS Mastery</h3>
 <p>
-Complete lessons and increase your progress.
+Learn styling, layouts, Flexbox, Grid and responsive design.
 </p>
-
 </div>
 
-
-<div class="milestone">
-
-<div class="milestone-icon">
-🏆
-</div>
-
-<h3>
-Course Champion
-</h3>
-
+<div class="mini-course">
+<div class="mini-icon">🐍</div>
+<h3>Python Basics</h3>
 <p>
-Complete a course to reach the next level.
+Start programming with variables, conditions, loops and functions.
 </p>
+</div>
 
+<div class="mini-course">
+<div class="mini-icon">💻</div>
+<h3>Web Development</h3>
+<p>
+Combine HTML, CSS and JavaScript to build websites.
+</p>
 </div>
 
 </div>
-
 
 
 <!-- ACHIEVEMENTS -->
@@ -1339,77 +1029,34 @@ Complete a course to reach the next level.
 🏆 Achievements
 </h2>
 
-
 <div class="achievements">
 
-
-<div class="achievement">
-
-<div class="achievement-icon">
-🌟
+<div class="achievement unlocked">
+<div class="achievement-icon">🌟</div>
+<h3>First Step</h3>
+<p>Joined ZAIDORA</p>
 </div>
 
-<h3>
-First Step
-</h3>
-
-<p>
-Joined ZAIDORA
-</p>
-
+<div class="achievement"
+id="achievement25">
+<div class="achievement-icon">🔥</div>
+<h3>Learning Streak</h3>
+<p>25% progress</p>
 </div>
 
-
-<div class="achievement">
-
-<div class="achievement-icon">
-🔥
+<div class="achievement"
+id="achievement50">
+<div class="achievement-icon">💡</div>
+<h3>Explorer</h3>
+<p>50% progress</p>
 </div>
 
-<h3>
-Learning Streak
-</h3>
-
-<p>
-Keep learning
-</p>
-
+<div class="achievement"
+id="achievement100">
+<div class="achievement-icon">🏆</div>
+<h3>Champion</h3>
+<p>100% progress</p>
 </div>
-
-
-<div class="achievement">
-
-<div class="achievement-icon">
-💡
-</div>
-
-<h3>
-Explorer
-</h3>
-
-<p>
-Explore courses
-</p>
-
-</div>
-
-
-<div class="achievement">
-
-<div class="achievement-icon">
-🏅
-</div>
-
-<h3>
-Champion
-</h3>
-
-<p>
-Coming soon
-</p>
-
-</div>
-
 
 </div>
 
@@ -1424,166 +1071,68 @@ Coming soon
 </footer>
 
 
-
 <script>
 
-/* ===============================
-   USER PROFILE
-   =============================== */
+/* ==========================================
+   ZAIDORA COURSE DATA
+   ========================================== */
 
-const form =
-document.getElementById("form");
-
-const login =
-document.getElementById("login");
-
-const dashboard =
-document.getElementById("dashboard");
-
-
-form.addEventListener(
-"submit",
-function(e){
-
-e.preventDefault();
-
-
-const mobile =
-document.getElementById("mobile")
-.value.trim();
-
-
-if(!/^[0-9]{10}$/.test(mobile)){
-
-alert(
-"Please enter a valid 10-digit mobile number."
-);
-
-return;
-
-}
-
-
-const user={
-
-name:
-document.getElementById("name")
-.value.trim(),
-
-mobile:mobile,
-
-email:
-document.getElementById("email")
-.value.trim(),
-
-gender:
-document.getElementById("gender")
-.value,
-
-age:
-document.getElementById("age")
-.value,
-
-progress:35
-
-};
-
-
-localStorage.setItem(
-"zaidoraUser",
-JSON.stringify(user)
-);
-
-
-showDashboard(user);
-
-});
-
-
-function showDashboard(user){
-
-login.style.display="none";
-
-dashboard.style.display="block";
-
-
-document.getElementById(
-"showName"
-).textContent=user.name;
-
-document.getElementById(
-"showName2"
-).textContent=user.name;
-
-document.getElementById(
-"showMobile"
-).textContent=user.mobile;
-
-document.getElementById(
-"showEmail"
-).textContent=user.email;
-
-document.getElementById(
-"showGender"
-).textContent=user.gender;
-
-document.getElementById(
-"showAge"
-).textContent=user.age;
-
-
-const progress =
-Number(user.progress)||0;
-
-
-setTimeout(()=>{
-
-document.getElementById(
-"fill"
-).style.width=progress+"%";
-
-document.getElementById(
-"percent"
-).textContent=progress+"%";
-
-},300);
-
-
-openCourse("html");
-
-}
-
-
-function logout(){
-
-localStorage.removeItem(
-"zaidoraUser"
-);
-
-location.reload();
-
-}
-
-
-/* ===============================
-   COURSES
-   =============================== */
-
-const courses={
+const courses = {
 
 html:{
 name:"HTML Fundamentals",
 icon:"🌐",
 description:"Learn the foundation of modern websites.",
 lessons:[
-"Introduction to HTML",
-"HTML Document Structure",
-"Headings & Paragraphs",
-"Links & Images",
-"Lists & Tables",
-"Forms",
-"Semantic HTML",
-"HTML Mini Project"
+
+{
+title:"Introduction to HTML",
+content:"HTML stands for HyperText Markup Language. It is used to create the structure of webpages. HTML uses elements and tags to tell the browser what each part of a page represents.",
+example:"<!DOCTYPE html>\\n<html>\\n  <body>\\n    <h1>Hello ZAIDORA!</h1>\\n  </body>\\n</html>"
+},
+
+{
+title:"HTML Document Structure",
+content:"A basic HTML document contains a doctype declaration, html element, head section and body section. The body contains the visible content of the webpage.",
+example:"<!DOCTYPE html>\\n<html>\\n<head>\\n  <title>My Page</title>\\n</head>\\n<body>\\n  Content here\\n</body>\\n</html>"
+},
+
+{
+title:"Headings & Paragraphs",
+content:"Headings are created with h1 through h6. Paragraphs are created with the p element. Good heading structure helps organize your content.",
+example:"<h1>My Website</h1>\\n<h2>About Me</h2>\\n<p>Welcome to my website.</p>"
+},
+
+{
+title:"Links & Images",
+content:"The anchor element creates links and the img element displays images. The href attribute defines a link destination while src defines an image source.",
+example:"<a href=\"https://example.com\">Visit Website</a>\\n\\n<img src=\"image.jpg\" alt=\"Example image\">"
+},
+
+{
+title:"Lists & Tables",
+content:"HTML provides ordered and unordered lists for organizing information. Tables can display structured rows and columns.",
+example:"<ul>\\n  <li>HTML</li>\\n  <li>CSS</li>\\n</ul>"
+},
+
+{
+title:"Forms",
+content:"Forms collect information from users. Common form elements include input, label, select and button.",
+example:"<form>\\n  <label>Name</label>\\n  <input type=\"text\">\\n  <button>Submit</button>\\n</form>"
+},
+
+{
+title:"Semantic HTML",
+content:"Semantic elements describe their purpose clearly. Examples include header, nav, main, section, article and footer.",
+example:"<header>Header</header>\\n<nav>Navigation</nav>\\n<main>Content</main>\\n<footer>Footer</footer>"
+},
+
+{
+title:"HTML Mini Project",
+content:"Congratulations! You have reached the HTML mini project. Build a simple personal webpage using headings, paragraphs, links, images and sections.",
+example:"<main>\\n  <h1>My Portfolio</h1>\\n  <p>Welcome to my website.</p>\\n</main>"
+}
+
 ]
 },
 
@@ -1592,14 +1141,55 @@ name:"CSS Mastery",
 icon:"🎨",
 description:"Create beautiful and responsive designs.",
 lessons:[
-"Introduction to CSS",
-"CSS Selectors",
-"Colors & Backgrounds",
-"CSS Box Model",
-"Flexbox",
-"CSS Grid",
-"Responsive Design",
-"CSS Mini Project"
+
+{
+title:"Introduction to CSS",
+content:"CSS stands for Cascading Style Sheets. It controls the appearance and layout of HTML elements.",
+example:"body {\\n  background: #050713;\\n  color: white;\\n}"
+},
+
+{
+title:"CSS Selectors",
+content:"Selectors choose which HTML elements should receive styles. Common selectors include element, class and ID selectors.",
+example:".card {\\n  padding: 20px;\\n}\\n\\n#title {\\n  font-size: 30px;\\n}"
+},
+
+{
+title:"Colors & Backgrounds",
+content:"CSS provides many ways to style colors and backgrounds using names, hexadecimal values, RGB and gradients.",
+example:"body {\\n  background: linear-gradient(90deg,#00e5ff,#8b5cf6);\\n}"
+},
+
+{
+title:"CSS Box Model",
+content:"Every element can be understood through the box model: content, padding, border and margin.",
+example:".box {\\n  padding: 20px;\\n  border: 1px solid white;\\n  margin: 15px;\\n}"
+},
+
+{
+title:"Flexbox",
+content:"Flexbox is useful for arranging elements along a row or column and controlling alignment and spacing.",
+example:".container {\\n  display: flex;\\n  justify-content: center;\\n  align-items: center;\\n}"
+},
+
+{
+title:"CSS Grid",
+content:"CSS Grid is designed for two-dimensional layouts using rows and columns.",
+example:".grid {\\n  display: grid;\\n  grid-template-columns: repeat(3,1fr);\\n  gap: 20px;\\n}"
+},
+
+{
+title:"Responsive Design",
+content:"Responsive design makes websites work well on different screen sizes. Media queries are commonly used for this.",
+example:"@media(max-width:600px){\\n  .card {\\n    width:100%;\\n  }\\n}"
+},
+
+{
+title:"CSS Mini Project",
+content:"Build a premium responsive card or landing page using the CSS concepts you have learned.",
+example:".card {\\n  border-radius: 20px;\\n  padding: 25px;\\n  backdrop-filter: blur(20px);\\n}"
+}
+
 ]
 },
 
@@ -1608,14 +1198,55 @@ name:"Python Basics",
 icon:"🐍",
 description:"Start programming with Python step by step.",
 lessons:[
-"Introduction to Python",
-"Variables",
-"Data Types",
-"Conditions",
-"Loops",
-"Functions",
-"Lists & Dictionaries",
-"Python Mini Project"
+
+{
+title:"Introduction to Python",
+content:"Python is a popular programming language known for readable syntax and many practical uses.",
+example:"print(\"Hello ZAIDORA!\")"
+},
+
+{
+title:"Variables",
+content:"Variables allow programs to store information. Python determines the type automatically in many common cases.",
+example:"name = \"Zaid\"\\nage = 18\\nprint(name)"
+},
+
+{
+title:"Data Types",
+content:"Common Python data types include strings, integers, floats and booleans.",
+example:"name = \"Zaid\"\\nage = 18\\nprice = 99.5\\nis_student = True"
+},
+
+{
+title:"Conditions",
+content:"Conditional statements allow a program to make decisions.",
+example:"age = 18\\n\\nif age >= 18:\\n    print(\"Adult\")"
+},
+
+{
+title:"Loops",
+content:"Loops repeat a block of code. The for loop is commonly used when working through a sequence.",
+example:"for i in range(5):\\n    print(i)"
+},
+
+{
+title:"Functions",
+content:"Functions group reusable instructions into a named block.",
+example:"def greet(name):\\n    print(\"Hello\", name)\\n\\ngreet(\"Zaid\")"
+},
+
+{
+title:"Lists & Dictionaries",
+content:"Lists store ordered collections while dictionaries store key-value pairs.",
+example:"skills = [\"HTML\", \"CSS\", \"Python\"]\\n\\nstudent = {\"name\":\"Zaid\"}"
+},
+
+{
+title:"Python Mini Project",
+content:"Create a small Python program using variables, conditions, loops and functions.",
+example:"name = input(\"Your name: \")\\nprint(\"Welcome\", name)"
+}
+
 ]
 },
 
@@ -1624,33 +1255,147 @@ name:"Web Development",
 icon:"💻",
 description:"Build complete websites step by step.",
 lessons:[
-"How Websites Work",
-"HTML + CSS",
-"JavaScript Basics",
-"DOM",
-"Local Storage",
-"Responsive Websites",
-"Website Project",
-"Final Challenge"
+
+{
+title:"How Websites Work",
+content:"Websites use browsers, servers, networks and web technologies. The browser requests resources and displays the returned page.",
+example:"Browser → Internet → Server → Website"
+},
+
+{
+title:"HTML + CSS",
+content:"HTML creates structure while CSS controls visual presentation. Together they form the foundation of many websites.",
+example:"HTML = Structure\\nCSS  = Design"
+},
+
+{
+title:"JavaScript Basics",
+content:"JavaScript adds logic and interaction to webpages.",
+example:"button.addEventListener(\"click\", function(){\\n  alert(\"Hello!\");\\n});"
+},
+
+{
+title:"DOM",
+content:"The Document Object Model allows JavaScript to interact with HTML elements.",
+example:"document.getElementById(\"title\").textContent = \"Hello\";"
+},
+
+{
+title:"Local Storage",
+content:"Browser local storage can save small pieces of data that should remain available between page visits.",
+example:"localStorage.setItem(\"name\",\"Zaid\");"
+},
+
+{
+title:"Responsive Websites",
+content:"Responsive websites adapt their layout to phones, tablets and desktop screens.",
+example:"@media(max-width:600px){\\n  .menu { display:none; }\\n}"
+},
+
+{
+title:"Website Project",
+content:"Create a complete website by combining HTML, CSS and JavaScript.",
+example:"HTML + CSS + JavaScript\\n        ↓\\n   Complete Website"
+},
+
+{
+title:"Final Challenge",
+content:"Build your own polished website and apply everything you have learned.",
+example:"Plan → Design → Code → Test → Improve"
+}
+
 ]
 }
 
 };
 
 
+/* ==========================================
+   USER
+   ========================================== */
+
+const form =
+document.getElementById("profileForm");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const mobile =
+document.getElementById("mobile").value.trim();
+
+if(!/^[0-9]{10}$/.test(mobile)){
+
+alert("Please enter a valid 10-digit mobile number.");
+
+return;
+
+}
+
+const user={
+
+name:document.getElementById("name").value.trim(),
+
+mobile:mobile,
+
+email:document.getElementById("email").value.trim(),
+
+gender:document.getElementById("gender").value,
+
+age:document.getElementById("age").value
+
+};
+
+localStorage.setItem(
+"zaidoraUser",
+JSON.stringify(user)
+);
+
+showDashboard(user);
+
+});
+
+
+function showDashboard(user){
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("showName").textContent=user.name;
+
+document.getElementById("showName2").textContent=user.name;
+
+document.getElementById("showMobile").textContent=user.mobile;
+
+document.getElementById("showEmail").textContent=user.email;
+
+document.getElementById("showGender").textContent=user.gender;
+
+document.getElementById("showAge").textContent=user.age;
+
+openCourse("html");
+
+updateOverall();
+
+}
+
+
+/* ==========================================
+   PROGRESS STORAGE
+   ========================================== */
+
 function getProgress(){
 
 try{
 
 return JSON.parse(
-localStorage.getItem(
-"zaidoraLessons"
-)
+localStorage.getItem("zaidoraCourseProgress")
 )||{};
 
 }catch{
 
-return{};
+return {};
 
 }
 
@@ -1660,213 +1405,237 @@ return{};
 function saveProgress(data){
 
 localStorage.setItem(
-"zaidoraLessons",
+"zaidoraCourseProgress",
 JSON.stringify(data)
 );
 
 }
 
 
+/* ==========================================
+   CURRENT COURSE
+   ========================================== */
+
+let currentCourse="html";
+
+let currentLesson=0;
+
+
+/* ==========================================
+   OPEN COURSE
+   ========================================== */
+
 function openCourse(id){
 
-const course=courses[id];
+if(!courses[id])return;
 
-if(!course)return;
+currentCourse=id;
 
+currentLesson=0;
 
 document
 .querySelectorAll(".course-btn")
-.forEach(
-btn=>btn.classList.remove("active")
-);
-
+.forEach(btn=>{
+btn.classList.remove("active");
+});
 
 const buttons =
-document.querySelectorAll(
-".course-btn"
-);
+document.querySelectorAll(".course-btn");
 
-
-const ids=[
-"html",
-"css",
-"python",
-"web"
-];
-
+const ids=["html","css","python","web"];
 
 const index=ids.indexOf(id);
 
-
 if(buttons[index]){
+buttons[index].classList.add("active");
+}
 
-buttons[index]
-.classList.add("active");
+document.getElementById("courseIcon")
+.textContent=courses[id].icon;
+
+document.getElementById("courseName")
+.textContent=courses[id].name;
+
+document.getElementById("courseDescription")
+.textContent=courses[id].description;
+
+renderLesson();
 
 }
 
 
-document.getElementById(
-"lessonIcon"
-).textContent=course.icon;
+/* ==========================================
+   RENDER LESSON
+   ========================================== */
 
+function renderLesson(){
 
-document.getElementById(
-"lessonTitle"
-).textContent=course.name;
+const course=courses[currentCourse];
 
-
-document.getElementById(
-"lessonDescription"
-).textContent=
-course.description;
-
-
-renderLessons(id);
-
-}
-
-
-function renderLessons(id){
-
-const course=courses[id];
-
-const data=getProgress();
-
-const completed=data[id]||[];
-
-
-const lessonsBox =
-document.getElementById(
-"lessons"
-);
-
-
-lessonsBox.innerHTML="";
-
-
-course.lessons.forEach(
-(title,index)=>{
-
-const done =
-completed.includes(index);
-
-
-const lesson =
-document.createElement("div");
-
-
-lesson.className =
-"lesson"+
-(done?" completed":"");
-
-
-lesson.innerHTML=`
-
-<div class="lesson-number">
-${done?"✓":index+1}
-</div>
-
-<div class="lesson-info">
-
-<h4>
-${title}
-</h4>
-
-<p>
-Lesson ${index+1} of ${course.lessons.length}
-</p>
-
-</div>
-
-<button
-class="complete"
-onclick="toggleLesson('${id}',${index})">
-
-${done?"✓ Completed":"Complete"}
-
-</button>
-
-`;
-
-
-lessonsBox.appendChild(
-lesson
-);
-
-});
-
-
-updateCourseProgress(id);
-
-}
-
-
-function toggleLesson(id,index){
-
-const data=getProgress();
-
-if(!data[id]){
-
-data[id]=[];
-
-}
-
-
-const position =
-data[id].indexOf(index);
-
-
-if(position===-1){
-
-data[id].push(index);
-
-}else{
-
-data[id].splice(position,1);
-
-}
-
-
-saveProgress(data);
-
-renderLessons(id);
-
-updateOverallProgress();
-
-}
-
-
-function updateCourseProgress(id){
-
-const course=courses[id];
+const lesson=course.lessons[currentLesson];
 
 const data=getProgress();
 
 const completed =
-data[id]?data[id].length:0;
+data[currentCourse] || [];
 
+document.getElementById("lessonNumber")
+.textContent=
+`LESSON ${currentLesson+1} OF ${course.lessons.length}`;
 
-const percent=Math.round(
-(completed/course.lessons.length)*100
-);
+document.getElementById("lessonTitle")
+.textContent=lesson.title;
 
+document.getElementById("lessonContent")
+.textContent=lesson.content;
 
-document.getElementById(
-"lessonFill"
-).style.width=
-percent+"%";
+document.getElementById("lessonExample")
+.textContent=lesson.example;
 
+const completeBtn =
+document.getElementById("completeButton");
 
-document.getElementById(
-"lessonPercent"
-).textContent=
-percent+"%";
+if(completed.includes(currentLesson)){
+
+completeBtn.textContent="✓ Completed";
+
+completeBtn.style.background=
+"linear-gradient(90deg,#22c55e,#16a34a)";
+
+}else{
+
+completeBtn.textContent="✓ Complete Lesson";
+
+completeBtn.style.background=
+"linear-gradient(90deg,var(--cyan),var(--purple))";
+
+}
+
+updateCourseProgress();
 
 }
 
 
-function updateOverallProgress(){
+/* ==========================================
+   COMPLETE LESSON
+   ========================================== */
+
+function completeCurrentLesson(){
+
+const data=getProgress();
+
+if(!data[currentCourse]){
+data[currentCourse]=[];
+}
+
+if(!data[currentCourse].includes(currentLesson)){
+
+data[currentCourse].push(currentLesson);
+
+saveProgress(data);
+
+updateOverall();
+
+renderLesson();
+
+}
+
+}
+
+
+/* ==========================================
+   NEXT
+   ========================================== */
+
+function nextLesson(){
+
+const course=courses[currentCourse];
+
+if(currentLesson < course.lessons.length-1){
+
+currentLesson++;
+
+renderLesson();
+
+window.scrollTo({
+top:document.querySelector(".lesson-card").offsetTop-100,
+behavior:"smooth"
+});
+
+}else{
+
+const data=getProgress();
+
+const completed =
+data[currentCourse] || [];
+
+if(completed.length===course.lessons.length){
+
+alert(
+"🎉 Congratulations! You completed this course!"
+);
+
+}else{
+
+alert(
+"Complete this lesson first to finish the course."
+);
+
+}
+
+}
+
+}
+
+
+/* ==========================================
+   PREVIOUS
+   ========================================== */
+
+function previousLesson(){
+
+if(currentLesson>0){
+
+currentLesson--;
+
+renderLesson();
+
+}
+
+}
+
+
+/* ==========================================
+   COURSE PROGRESS
+   ========================================== */
+
+function updateCourseProgress(){
+
+const course=courses[currentCourse];
+
+const data=getProgress();
+
+const completed =
+data[currentCourse] || [];
+
+const percent=Math.round(
+(completed.length/course.lessons.length)*100
+);
+
+document.getElementById("courseFill")
+.style.width=percent+"%";
+
+document.getElementById("coursePercent")
+.textContent=percent+"%";
+
+}
+
+
+/* ==========================================
+   OVERALL PROGRESS
+   ========================================== */
+
+function updateOverall(){
 
 const data=getProgress();
 
@@ -1874,9 +1643,7 @@ let completed=0;
 
 let total=0;
 
-
-Object.keys(courses)
-.forEach(id=>{
+Object.keys(courses).forEach(id=>{
 
 total+=courses[id].lessons.length;
 
@@ -1888,72 +1655,84 @@ completed+=data[id].length;
 
 });
 
+const percent=
+Math.round((completed/total)*100);
 
-const percent=Math.round(
-(completed/total)*100
-);
+document.getElementById("overallFill")
+.style.width=percent+"%";
 
+document.getElementById("overallPercent")
+.textContent=percent+"%";
 
-const userData =
-localStorage.getItem(
-"zaidoraUser"
-);
-
-
-if(userData){
-
-const user=
-JSON.parse(userData);
-
-user.progress=percent;
-
-localStorage.setItem(
-"zaidoraUser",
-JSON.stringify(user)
-);
+updateAchievements(percent);
 
 }
 
 
-document.getElementById(
-"fill"
-).style.width=
-percent+"%";
+/* ==========================================
+   ACHIEVEMENTS
+   ========================================== */
 
+function updateAchievements(percent){
+
+if(percent>=25){
 
 document.getElementById(
-"percent"
-).textContent=
-percent+"%";
+"achievement25"
+).classList.add("unlocked");
+
+}
+
+if(percent>=50){
+
+document.getElementById(
+"achievement50"
+).classList.add("unlocked");
+
+}
+
+if(percent>=100){
+
+document.getElementById(
+"achievement100"
+).classList.add("unlocked");
+
+}
 
 }
 
 
-/* AUTO LOGIN */
+/* ==========================================
+   LOGOUT
+   ========================================== */
 
-window.addEventListener(
-"load",
-function(){
+function logout(){
+
+localStorage.removeItem("zaidoraUser");
+
+location.reload();
+
+}
+
+
+/* ==========================================
+   AUTO LOGIN
+   ========================================== */
+
+window.addEventListener("DOMContentLoaded",function(){
 
 const saved =
-localStorage.getItem(
-"zaidoraUser"
-);
-
+localStorage.getItem("zaidoraUser");
 
 if(saved){
 
 try{
 
-showDashboard(
-JSON.parse(saved)
-);
+showDashboard(JSON.parse(saved));
 
 }catch{
 
-localStorage.removeItem(
-"zaidoraUser"
-);
+localStorage.removeItem("zaidoraUser");
 
 }
 
