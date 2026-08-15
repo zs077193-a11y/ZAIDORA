@@ -4,2238 +4,674 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="ZAIDORA — Knowledge, Help & Opportunity. Learn, explore useful tools and build your skills.">
-<meta name="keywords" content="ZAIDORA, study help, coding, HTML, CSS, JavaScript, Python, career, tools, learning">
-<meta name="author" content="ZAIDORA">
-<meta name="theme-color" content="#080b16">
+<title>ZAIDORA — Learn. Grow. Achieve.</title>
 
-<title>ZAIDORA V3 — Knowledge • Help • Opportunity</title>
+<meta name="description"
+content="ZAIDORA — Premium learning platform with a simple student profile and learning progress dashboard.">
 
 <style>
-:root{
-  --bg:#070a12;
-  --bg2:#0d1220;
-  --card:rgba(255,255,255,.055);
-  --card2:rgba(255,255,255,.08);
-  --text:#fff;
-  --muted:#aab2c5;
-  --border:rgba(255,255,255,.12);
-  --primary:#7c5cff;
-  --secondary:#00d9ff;
-  --success:#35e58a;
-  --danger:#ff637d;
-  --warning:#ffd166;
-  --shadow:0 25px 70px rgba(0,0,0,.35);
-}
-
-body.light{
-  --bg:#f5f7ff;
-  --bg2:#fff;
-  --card:rgba(0,0,0,.035);
-  --card2:rgba(0,0,0,.06);
-  --text:#111827;
-  --muted:#5f687a;
-  --border:rgba(0,0,0,.1);
-  --shadow:0 20px 60px rgba(40,50,100,.12);
-}
-
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
 }
 
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(circle at 10% 5%,rgba(124,92,255,.15),transparent 30%),
-    radial-gradient(circle at 90% 15%,rgba(0,217,255,.10),transparent 28%),
-    var(--bg);
-  color:var(--text);
-  transition:.3s;
-  overflow-x:hidden;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(0,255,255,.14),transparent 30%),
+        radial-gradient(circle at 80% 80%,rgba(130,70,255,.18),transparent 30%),
+        #050713;
+    color:white;
+    overflow-x:hidden;
 }
 
-a{
-  text-decoration:none;
-  color:inherit;
+/* BACKGROUND */
+.bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
 }
 
-button,input,textarea,select{
-  font:inherit;
+.blob{
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.25;
+    animation:float 8s infinite alternate ease-in-out;
 }
 
-button{
-  cursor:pointer;
+.blob:nth-child(1){
+    background:#00e5ff;
+    top:5%;
+    left:-80px;
 }
 
-#particles{
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  pointer-events:none;
+.blob:nth-child(2){
+    background:#7c3aed;
+    right:-80px;
+    bottom:5%;
+    animation-delay:2s;
 }
 
-.glow{
-  position:fixed;
-  width:280px;
-  height:280px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(124,92,255,.16),transparent 70%);
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-  z-index:-2;
+@keyframes float{
+    from{transform:translateY(0) scale(1)}
+    to{transform:translateY(-50px) scale(1.15)}
 }
 
-/* NAVBAR */
-
+/* HEADER */
 header{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:999;
-  background:rgba(7,10,18,.72);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
-}
-
-body.light header{
-  background:rgba(245,247,255,.8);
-}
-
-nav{
-  max-width:1200px;
-  margin:auto;
-  padding:15px 20px;
-  display:flex;
-  align-items:center;
-  gap:15px;
+    width:100%;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:5;
 }
 
 .logo{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:2px;
-  background:linear-gradient(90deg,var(--primary),var(--secondary));
-  -webkit-background-clip:text;
-  color:transparent;
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+    background:linear-gradient(90deg,#00e5ff,#9b5cff,#ff4fd8);
+    -webkit-background-clip:text;
+    color:transparent;
 }
 
-.version{
-  font-size:9px;
-  padding:5px 8px;
-  border-radius:20px;
-  background:rgba(0,217,255,.1);
-  color:var(--secondary);
+.logo span{
+    font-size:11px;
+    display:block;
+    letter-spacing:4px;
+    color:#aaa;
 }
 
-.nav-links{
-  display:flex;
-  gap:20px;
-  margin-left:auto;
-  align-items:center;
+/* CONTAINER */
+.container{
+    width:min(1000px,92%);
+    margin:35px auto;
+    position:relative;
+    z-index:2;
 }
 
-.nav-links a{
-  color:var(--muted);
-  font-size:14px;
-  transition:.25s;
+/* LOGIN */
+.login-card,
+.dashboard{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.13);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    border-radius:28px;
+    box-shadow:0 25px 80px rgba(0,0,0,.45);
 }
 
-.nav-links a:hover{
-  color:var(--text);
-}
-
-.icon-btn{
-  width:40px;
-  height:40px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  border-radius:50%;
-}
-
-.menu-btn{
-  display:none;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  padding:9px 12px;
-  border-radius:10px;
-}
-
-/* HERO */
-
-.hero{
-  max-width:1200px;
-  min-height:100vh;
-  margin:auto;
-  padding:150px 20px 80px;
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:50px;
+.login-card{
+    max-width:520px;
+    margin:50px auto;
+    padding:38px;
 }
 
 .badge{
-  display:inline-block;
-  padding:9px 15px;
-  border:1px solid var(--border);
-  border-radius:30px;
-  background:var(--card);
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:20px;
+    display:inline-block;
+    padding:7px 13px;
+    border-radius:30px;
+    background:rgba(0,229,255,.1);
+    border:1px solid rgba(0,229,255,.3);
+    color:#65efff;
+    font-size:12px;
+    margin-bottom:18px;
 }
 
-.hero h1{
-  font-size:clamp(48px,8vw,88px);
-  line-height:.95;
-  letter-spacing:-4px;
-  margin-bottom:25px;
+h1{
+    font-size:36px;
+    margin-bottom:10px;
 }
 
-.gradient{
-  background:linear-gradient(90deg,var(--primary),var(--secondary));
-  -webkit-background-clip:text;
-  color:transparent;
+.subtitle{
+    color:#aaa;
+    line-height:1.6;
+    margin-bottom:28px;
 }
 
-.hero p{
-  max-width:620px;
-  color:var(--muted);
-  line-height:1.8;
-  font-size:17px;
+/* FORM */
+.form-group{
+    margin-bottom:17px;
 }
 
-.buttons{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:28px;
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:13px;
+    color:#ccc;
 }
 
+input,
+select{
+    width:100%;
+    padding:14px 15px;
+    border-radius:13px;
+    border:1px solid rgba(255,255,255,.13);
+    background:rgba(255,255,255,.06);
+    color:white;
+    outline:none;
+    transition:.3s;
+}
+
+select option{
+    color:#111;
+}
+
+input:focus,
+select:focus{
+    border-color:#00e5ff;
+    box-shadow:0 0 18px rgba(0,229,255,.12);
+}
+
+/* BUTTON */
 .btn{
-  border:0;
-  padding:14px 21px;
-  border-radius:12px;
-  font-weight:700;
-  transition:.3s;
-  display:inline-block;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    color:#031015;
+    font-size:15px;
+    font-weight:800;
+    background:linear-gradient(90deg,#00e5ff,#7c8cff);
+    box-shadow:0 10px 30px rgba(0,229,255,.18);
+    transition:.3s;
 }
 
 .btn:hover{
-  transform:translateY(-3px);
+    transform:translateY(-2px);
+    box-shadow:0 15px 35px rgba(0,229,255,.3);
 }
 
-.primary{
-  color:#fff;
-  background:linear-gradient(90deg,var(--primary),var(--secondary));
-  box-shadow:0 15px 40px rgba(124,92,255,.22);
-}
-
-.secondary{
-  color:var(--text);
-  background:var(--card);
-  border:1px solid var(--border);
+.note{
+    text-align:center;
+    margin-top:17px;
+    font-size:12px;
+    color:#777;
 }
 
 /* DASHBOARD */
-
 .dashboard{
-  padding:28px;
-  border:1px solid var(--border);
-  border-radius:28px;
-  background:var(--card);
-  backdrop-filter:blur(15px);
-  box-shadow:var(--shadow);
+    padding:30px;
+    display:none;
 }
 
 .dashboard-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:30px;
 }
 
-.live{
-  color:var(--success);
-  font-size:12px;
+.welcome{
+    color:#aaa;
+    font-size:14px;
+    margin-bottom:6px;
 }
 
-.live::before{
-  content:"";
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--success);
-  margin-right:7px;
-  box-shadow:0 0 12px var(--success);
+.user-name{
+    font-size:34px;
+    font-weight:900;
 }
 
-.progress-ring{
-  width:160px;
-  height:160px;
-  margin:20px auto;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:conic-gradient(
-    var(--secondary) var(--progress,0%),
-    rgba(255,255,255,.08) 0
-  );
-  position:relative;
+.logout{
+    padding:11px 18px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.06);
+    color:white;
+    cursor:pointer;
 }
 
-.progress-ring::after{
-  content:"";
-  position:absolute;
-  width:125px;
-  height:125px;
-  border-radius:50%;
-  background:var(--bg2);
+/* PROFILE */
+.profile-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-bottom:28px;
 }
 
-.progress-number{
-  position:relative;
-  z-index:2;
-  font-size:32px;
-  font-weight:900;
+.info{
+    padding:18px;
+    border-radius:17px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
 }
 
-.dashboard h3{
-  text-align:center;
+.info small{
+    color:#888;
+    display:block;
+    margin-bottom:7px;
 }
 
-.dashboard-sub{
-  text-align:center;
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.dashboard-stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:25px;
-}
-
-.stat{
-  padding:14px 5px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  text-align:center;
-  background:var(--card);
-}
-
-.stat strong{
-  display:block;
-  font-size:20px;
-}
-
-.stat span{
-  color:var(--muted);
-  font-size:11px;
-}
-
-/* SECTIONS */
-
-section{
-  max-width:1200px;
-  margin:auto;
-  padding:90px 20px;
-}
-
-.section-title{
-  text-align:center;
-  margin-bottom:42px;
-}
-
-.section-title small{
-  color:var(--secondary);
-  text-transform:uppercase;
-  letter-spacing:3px;
-}
-
-.section-title h2{
-  font-size:clamp(32px,5vw,52px);
-  margin-top:10px;
-}
-
-.section-title p{
-  max-width:650px;
-  margin:12px auto 0;
-  color:var(--muted);
-  line-height:1.7;
-}
-
-/* SEARCH */
-
-.search{
-  max-width:720px;
-  margin:0 auto 35px;
-}
-
-.search input{
-  width:100%;
-  padding:17px 20px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  outline:none;
-  border-radius:15px;
-}
-
-/* CARDS */
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.card{
-  padding:26px;
-  border:1px solid var(--border);
-  border-radius:22px;
-  background:var(--card);
-  transition:.3s;
-  backdrop-filter:blur(12px);
-}
-
-.card:hover{
-  transform:translateY(-7px);
-  box-shadow:var(--shadow);
-  border-color:rgba(124,92,255,.45);
-}
-
-.card-icon{
-  width:55px;
-  height:55px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  background:rgba(124,92,255,.12);
-  font-size:25px;
-  margin-bottom:18px;
-}
-
-.card h3{
-  margin-bottom:10px;
-}
-
-.card p{
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
-}
-
-.card-link{
-  display:inline-block;
-  margin-top:17px;
-  color:var(--secondary);
-  font-size:13px;
-  font-weight:bold;
-}
-
-/* LEARNING */
-
-.lesson{
-  position:relative;
-}
-
-.level{
-  position:absolute;
-  top:20px;
-  right:20px;
-  font-size:10px;
-  padding:6px 9px;
-  border-radius:20px;
-  background:rgba(0,217,255,.1);
-  color:var(--secondary);
-}
-
-.complete-badge{
-  display:none;
-  margin-top:12px;
-  color:var(--success);
-  font-size:13px;
-  font-weight:bold;
-}
-
-.lesson.completed .complete-badge{
-  display:block;
-}
-
-.lesson.completed{
-  border-color:rgba(53,229,138,.45);
+.info strong{
+    font-size:16px;
 }
 
 /* PROGRESS */
-
-.progress-box{
-  max-width:850px;
-  margin:0 auto 35px;
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:22px;
-  background:var(--card);
+.progress-card{
+    padding:25px;
+    border-radius:20px;
+    background:linear-gradient(
+        135deg,
+        rgba(0,229,255,.08),
+        rgba(124,58,237,.09)
+    );
+    border:1px solid rgba(255,255,255,.1);
 }
 
-.progress-info{
-  display:flex;
-  justify-content:space-between;
-  margin-bottom:12px;
+.progress-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
 }
 
-.progress-info span{
-  color:var(--muted);
+.progress-head span{
+    color:#aaa;
+}
+
+.percent{
+    font-size:25px;
+    font-weight:900;
+    color:#65efff;
 }
 
 .progress-bar{
-  height:12px;
-  background:rgba(255,255,255,.08);
-  border-radius:20px;
-  overflow:hidden;
+    width:100%;
+    height:12px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
 }
 
 .progress-fill{
-  width:0%;
-  height:100%;
-  background:linear-gradient(90deg,var(--primary),var(--secondary));
-  border-radius:20px;
-  transition:.5s;
+    width:0;
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#00e5ff,#7c5cff,#ff4fd8);
+    transition:width 1.5s ease;
+    box-shadow:0 0 18px rgba(0,229,255,.4);
 }
 
-/* ACHIEVEMENTS */
-
-.achievements{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  max-width:850px;
-  margin:30px auto 0;
-}
-
-.achievement{
-  padding:20px;
-  text-align:center;
-  border:1px solid var(--border);
-  border-radius:18px;
-  background:var(--card);
-  opacity:.45;
-  transition:.3s;
-}
-
-.achievement.unlocked{
-  opacity:1;
-  border-color:rgba(53,229,138,.45);
-  box-shadow:0 10px 35px rgba(53,229,138,.08);
-}
-
-.achievement-icon{
-  font-size:32px;
-  margin-bottom:10px;
-}
-
-.achievement p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:5px;
-}
-
-/* CODING ACADEMY */
-
-.academy-card{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-  align-items:center;
-}
-
-.code-box{
-  background:#05070d;
-  border:1px solid var(--border);
-  border-radius:18px;
-  overflow:hidden;
-}
-
-.code-head{
-  padding:12px 16px;
-  display:flex;
-  gap:7px;
-  border-bottom:1px solid var(--border);
-}
-
-.dot{
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#777;
-}
-
-pre{
-  padding:22px;
-  overflow:auto;
-  color:#d9e4ff;
-  font-size:13px;
-  line-height:1.7;
-}
-
-.course-list{
-  display:grid;
-  gap:12px;
-}
-
-.course{
-  padding:17px;
-  border:1px solid var(--border);
-  background:var(--card);
-  border-radius:15px;
-}
-
-.course strong{
-  display:block;
-  margin-bottom:5px;
-}
-
-.course span{
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* TOOLS */
-
-.tools-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-
-.tool{
-  padding:28px;
-  border:1px solid var(--border);
-  background:var(--card);
-  border-radius:22px;
-}
-
-.tool h3{
-  margin-bottom:18px;
-}
-
-.tool input,
-.tool select,
-.tool textarea{
-  width:100%;
-  padding:13px;
-  margin:6px 0;
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
-  background:var(--bg2);
-  color:var(--text);
-}
-
-.tool-result{
-  margin-top:15px;
-  min-height:30px;
-  color:var(--secondary);
-  font-weight:bold;
-}
-
-/* NOTES */
-
-.notes{
-  max-width:800px;
-  margin:auto;
-}
-
-.notes textarea{
-  width:100%;
-  min-height:220px;
-  padding:18px;
-  border-radius:18px;
-  resize:vertical;
-  background:var(--card);
-  border:1px solid var(--border);
-  color:var(--text);
-  outline:none;
-  line-height:1.7;
-}
-
-/* TIP */
-
-.tip{
-  padding:45px 25px;
-  text-align:center;
-  border-radius:28px;
-  border:1px solid var(--border);
-  background:linear-gradient(
-    135deg,
-    rgba(124,92,255,.14),
-    rgba(0,217,255,.07)
-  );
-}
-
-.tip-icon{
-  font-size:45px;
-  margin-bottom:15px;
-}
-
-.tip p{
-  max-width:700px;
-  margin:15px auto 0;
-  color:var(--muted);
-  line-height:1.8;
-}
-
-/* FAQ */
-
-.faq{
-  max-width:800px;
-  margin:auto;
-}
-
-details{
-  padding:19px;
-  margin-bottom:12px;
-  border:1px solid var(--border);
-  background:var(--card);
-  border-radius:15px;
-}
-
-summary{
-  cursor:pointer;
-  font-weight:bold;
-}
-
-details p{
-  color:var(--muted);
-  line-height:1.7;
-  margin-top:12px;
-}
-
-/* CONTACT */
-
-.contact{
-  text-align:center;
-  padding:55px 20px;
-  border-radius:28px;
-  border:1px solid var(--border);
-  background:var(--card);
-}
-
-.contact p{
-  max-width:620px;
-  margin:14px auto 25px;
-  color:var(--muted);
-  line-height:1.7;
+.progress-text{
+    margin-top:14px;
+    color:#aaa;
+    font-size:13px;
 }
 
 /* FOOTER */
-
 footer{
-  border-top:1px solid var(--border);
-  padding:30px 20px;
-  text-align:center;
-  color:var(--muted);
-}
-
-footer strong{
-  color:var(--text);
-}
-
-/* REVEAL */
-
-.reveal{
-  opacity:0;
-  transform:translateY(25px);
-  transition:.8s ease;
-}
-
-.reveal.show{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* TOAST */
-
-.toast{
-  position:fixed;
-  bottom:25px;
-  left:50%;
-  transform:translateX(-50%) translateY(100px);
-  padding:13px 20px;
-  background:var(--bg2);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:12px;
-  z-index:2000;
-  transition:.3s;
-  box-shadow:var(--shadow);
-}
-
-.toast.show{
-  transform:translateX(-50%) translateY(0);
+    text-align:center;
+    color:#666;
+    font-size:12px;
+    padding:35px 10px;
 }
 
 /* MOBILE */
-
-@media(max-width:850px){
-
-  .hero{
-    grid-template-columns:1fr;
-    text-align:center;
-  }
-
-  .hero p{
-    margin:auto;
-  }
-
-  .buttons{
-    justify-content:center;
-  }
-
-  .grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .tools-grid{
-    grid-template-columns:1fr;
-  }
-
-  .academy-card{
-    grid-template-columns:1fr;
-  }
-
-  .achievements{
-    grid-template-columns:1fr;
-  }
-
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:70px;
-    left:15px;
-    right:15px;
-    padding:20px;
-    background:var(--bg2);
-    border:1px solid var(--border);
-    border-radius:16px;
-    flex-direction:column;
-  }
-
-  .nav-links.open{
-    display:flex;
-  }
-
-  .menu-btn{
-    display:block;
-  }
-}
-
 @media(max-width:600px){
 
-  .hero{
-    padding-top:125px;
-  }
+    header{
+        padding:18px 5%;
+    }
 
-  .hero h1{
-    letter-spacing:-2px;
-  }
+    .logo{
+        font-size:23px;
+    }
 
-  .grid{
-    grid-template-columns:1fr;
-  }
+    .container{
+        width:94%;
+        margin-top:20px;
+    }
 
-  .dashboard-stats{
-    grid-template-columns:1fr;
-  }
+    .login-card{
+        padding:25px 20px;
+        margin:25px auto;
+        border-radius:22px;
+    }
 
-  section{
-    padding:70px 17px;
-  }
+    h1{
+        font-size:29px;
+    }
 
-  .logo{
-    font-size:21px;
-  }
+    .dashboard{
+        padding:20px;
+        border-radius:22px;
+    }
 
-  .version{
-    display:none;
-  }
+    .dashboard-top{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .user-name{
+        font-size:28px;
+    }
+
+    .profile-grid{
+        grid-template-columns:1fr;
+    }
+
+    .logout{
+        width:100%;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
-<div class="glow" id="glow"></div>
+<div class="bg">
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
 
 <header>
-<nav>
-
-<a href="#home" class="logo">ZAIDORA</a>
-<span class="version">V3</span>
-
-<div class="nav-links" id="navLinks">
-<a href="#home">Home</a>
-<a href="#help">Help</a>
-<a href="#learn">Learn</a>
-<a href="#academy">Academy</a>
-<a href="#tools">Tools</a>
-<a href="#notes">Notes</a>
-<a href="#faq">FAQ</a>
-</div>
-
-<button class="icon-btn" id="themeBtn">🌙</button>
-<button class="menu-btn" id="menuBtn">☰</button>
-
-</nav>
+    <div class="logo">
+        ZAIDORA
+        <span>LEARN • GROW • ACHIEVE</span>
+    </div>
 </header>
 
-<main id="home">
+<main class="container">
 
-<!-- HERO -->
+<!-- LOGIN / REGISTRATION -->
+<section class="login-card" id="loginCard">
 
-<div class="hero">
+    <div class="badge">✦ PREMIUM LEARNING</div>
 
-<div class="reveal">
+    <h1>Welcome to ZAIDORA</h1>
 
-<div class="badge">
-🚀 ZAIDORA V3 • Learn. Grow. Build.
-</div>
+    <p class="subtitle">
+        Create your simple learner profile and continue your learning journey.
+    </p>
 
-<h1>
-Your place for
-<br>
-<span class="gradient">knowledge.</span>
-</h1>
+    <form id="profileForm">
 
-<p>
-Learn useful skills, explore helpful resources,
-use smart tools and build your knowledge step by step.
-</p>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                required
+            >
+        </div>
 
-<div class="buttons">
-<a href="#learn" class="btn primary">Start Learning 📚</a>
-<a href="#academy" class="btn secondary">Coding Academy 💻</a>
-</div>
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input
+                type="tel"
+                id="mobile"
+                placeholder="Enter mobile number"
+                maxlength="10"
+                required
+            >
+        </div>
 
-</div>
+        <div class="form-group">
+            <label>Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+        </div>
 
-<div class="dashboard reveal">
+        <div class="form-group">
+            <label>Gender</label>
 
-<div class="dashboard-top">
-<strong>Learning Dashboard</strong>
-<span class="live">Online</span>
-</div>
+            <select id="gender" required>
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+                <option>Prefer not to say</option>
+            </select>
+        </div>
 
-<div class="progress-ring" id="heroProgress">
-<span class="progress-number" id="heroProgressNumber">0%</span>
-</div>
+        <div class="form-group">
+            <label>Age</label>
 
-<h3>Your Learning Journey</h3>
+            <input
+                type="number"
+                id="age"
+                placeholder="Enter your age"
+                min="13"
+                max="100"
+                required
+            >
+        </div>
 
-<p class="dashboard-sub">
-Keep learning and unlock new achievements.
-</p>
+        <button class="btn" type="submit">
+            Continue to Dashboard →
+        </button>
 
-<div class="dashboard-stats">
+    </form>
 
-<div class="stat">
-<strong id="lessonsCount">0</strong>
-<span>Completed</span>
-</div>
-
-<div class="stat">
-<strong id="totalLessons">8</strong>
-<span>Lessons</span>
-</div>
-
-<div class="stat">
-<strong id="achievementCount">0</strong>
-<span>Badges</span>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- HELP -->
-
-<section id="help">
-
-<div class="section-title reveal">
-<small>Explore</small>
-<h2>How Can We Help?</h2>
-<p>
-Choose an area and discover useful resources.
-</p>
-</div>
-
-<div class="search reveal">
-<input
-id="search"
-type="search"
-placeholder="🔎 Search ZAIDORA..."
-autocomplete="off">
-</div>
-
-<div class="grid" id="helpGrid">
-
-<article class="card searchable reveal"
-data-search="study education students learning school">
-<div class="card-icon">📚</div>
-<h3>Study Help</h3>
-<p>
-Study guidance, learning tips and beginner-friendly
-educational resources.
-</p>
-<a href="#learn" class="card-link">Learn More →</a>
-</article>
-
-<article class="card searchable reveal"
-data-search="coding programming html css javascript python">
-<div class="card-icon">💻</div>
-<h3>Coding Academy</h3>
-<p>
-Learn HTML, CSS, JavaScript and Python with simple lessons.
-</p>
-<a href="#academy" class="card-link">Start Coding →</a>
-</article>
-
-<article class="card searchable reveal"
-data-search="career resume skills future opportunity">
-<div class="card-icon">🎯</div>
-<h3>Career Skills</h3>
-<p>
-Build useful skills and prepare yourself for future opportunities.
-</p>
-<a href="#contact" class="card-link">Explore →</a>
-</article>
-
-<article class="card searchable reveal"
-data-search="tools calculator converter utility">
-<div class="card-icon">🛠️</div>
-<h3>Smart Tools</h3>
-<p>
-Useful browser tools for everyday calculations and tasks.
-</p>
-<a href="#tools" class="card-link">Open Tools →</a>
-</article>
-
-<article class="card searchable reveal"
-data-search="notes save writing personal">
-<div class="card-icon">📝</div>
-<h3>My Notes</h3>
-<p>
-Write and save your notes directly in your browser.
-</p>
-<a href="#notes" class="card-link">Open Notes →</a>
-</article>
-
-<article class="card searchable reveal"
-data-search="ideas feedback suggestion community">
-<div class="card-icon">💡</div>
-<h3>Ideas</h3>
-<p>
-Suggest useful features and help make ZAIDORA better.
-</p>
-<a href="#contact" class="card-link">Share Idea →</a>
-</article>
-
-</div>
-</section>
-
-
-<!-- LEARNING LIBRARY -->
-
-<section id="learn">
-
-<div class="section-title reveal">
-<small>Learning</small>
-<h2>Study & Learning Library</h2>
-<p>
-Complete lessons and watch your ZAIDORA learning progress grow.
-</p>
-</div>
-
-<div class="progress-box reveal">
-
-<div class="progress-info">
-<strong>Overall Progress</strong>
-<span id="progressText">0% completed</span>
-</div>
-
-<div class="progress-bar">
-<div class="progress-fill" id="progressFill"></div>
-</div>
-
-</div>
-
-<div class="grid">
-
-<article class="card lesson reveal" data-lesson="html">
-<span class="level">BEGINNER</span>
-<div class="card-icon">🌐</div>
-<h3>HTML Basics</h3>
-<p>
-Learn webpage structure, headings, paragraphs,
-links, images and sections.
-</p>
-
-<button class="btn primary"
-onclick="openLesson('html')">
-Open Lesson
-</button>
-
-<div class="complete-badge">
-✓ Lesson completed
-</div>
-</article>
-
-
-<article class="card lesson reveal" data-lesson="css">
-<span class="level">BEGINNER</span>
-<div class="card-icon">🎨</div>
-<h3>CSS Basics</h3>
-<p>
-Learn colors, spacing, layouts, cards,
-buttons and responsive design.
-</p>
-
-<button class="btn primary"
-onclick="openLesson('css')">
-Open Lesson
-</button>
-
-<div class="complete-badge">
-✓ Lesson completed
-</div>
-</article>
-
-
-<article class="card lesson reveal" data-lesson="javascript">
-<span class="level">BEGINNER</span>
-<div class="card-icon">⚡</div>
-<h3>JavaScript Basics</h3>
-<p>
-Understand variables, functions, events
-and simple website interactions.
-</p>
-
-<button class="btn primary"
-onclick="openLesson('javascript')">
-Open Lesson
-</button>
-
-<div class="complete-badge">
-✓ Lesson completed
-</div>
-</article>
-
-
-<article class="card lesson reveal" data-lesson="python">
-<span class="level">BEGINNER</span>
-<div class="card-icon">🐍</div>
-<h3>Python Basics</h3>
-<p>
-Start with Python syntax, variables,
-conditions and programming logic.
-</p>
-
-<button class="btn primary"
-onclick="openLesson('python')">
-Open Lesson
-</button>
-
-<div class="complete-badge">
-✓ Lesson completed
-</div>
-</article>
-
-</div>
+    <div class="note">
+        Your basic profile information is stored only in this browser.
+    </div>
 
 </section>
 
 
-<!-- CODING ACADEMY -->
+<!-- DASHBOARD -->
+<section class="dashboard" id="dashboard">
 
-<section id="academy">
+    <div class="dashboard-top">
 
-<div class="section-title reveal">
-<small>Academy</small>
-<h2>ZAIDORA Coding Academy</h2>
-<p>
-Build your programming foundation one technology at a time.
-</p>
-</div>
+        <div>
+            <div class="welcome">
+                Welcome back 👋
+            </div>
 
-<div class="academy-card">
+            <div class="user-name" id="displayName">
+                Student
+            </div>
+        </div>
 
-<div class="course-list reveal">
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
 
-<div class="course">
-<strong>🌐 HTML</strong>
-<span>Build the structure of websites.</span>
-</div>
+    </div>
 
-<div class="course">
-<strong>🎨 CSS</strong>
-<span>Design beautiful and responsive pages.</span>
-</div>
 
-<div class="course">
-<strong>⚡ JavaScript</strong>
-<span>Add interaction and logic.</span>
-</div>
+    <!-- PROFILE -->
+    <div class="profile-grid">
 
-<div class="course">
-<strong>🐍 Python</strong>
-<span>Learn programming fundamentals.</span>
-</div>
+        <div class="info">
+            <small>Full Name</small>
+            <strong id="displayName2">—</strong>
+        </div>
 
-</div>
+        <div class="info">
+            <small>Mobile Number</small>
+            <strong id="displayMobile">—</strong>
+        </div>
 
-<div class="code-box reveal">
+        <div class="info">
+            <small>Email</small>
+            <strong id="displayEmail">—</strong>
+        </div>
 
-<div class="code-head">
-<span class="dot"></span>
-<span class="dot"></span>
-<span class="dot"></span>
-</div>
+        <div class="info">
+            <small>Gender</small>
+            <strong id="displayGender">—</strong>
+        </div>
 
-<pre id="codeContent">&lt;!DOCTYPE html&gt;
-&lt;html&gt;
+        <div class="info">
+            <small>Age</small>
+            <strong id="displayAge">—</strong>
+        </div>
 
-&lt;head&gt;
-  &lt;title&gt;My First Website&lt;/title&gt;
-&lt;/head&gt;
+    </div>
 
-&lt;body&gt;
 
-  &lt;h1&gt;Hello ZAIDORA! 🚀&lt;/h1&gt;
+    <!-- LEARNING PROGRESS -->
+    <div class="progress-card">
 
-  &lt;p&gt;
-    I am learning web development.
-  &lt;/p&gt;
+        <div class="progress-head">
 
-&lt;/body&gt;
+            <div>
+                <h2>Learning Progress</h2>
+                <span>Your current learning journey</span>
+            </div>
 
-&lt;/html&gt;</pre>
+            <div class="percent" id="percent">
+                0%
+            </div>
 
-<button class="btn primary"
-onclick="copyCode()"
-style="margin:0 20px 20px">
-📋 Copy Code
-</button>
+        </div>
 
-</div>
+        <div class="progress-bar">
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+        </div>
 
-</div>
+        <div class="progress-text">
+            Keep learning and complete your next milestone 🚀
+        </div>
 
-</section>
-
-
-<!-- ACHIEVEMENTS -->
-
-<section>
-
-<div class="section-title reveal">
-<small>Achievements</small>
-<h2>Your Badges</h2>
-<p>
-Complete lessons and unlock achievements.
-</p>
-</div>
-
-<div class="achievements">
-
-<div class="achievement" id="badge1">
-<div class="achievement-icon">🌱</div>
-<strong>First Step</strong>
-<p>Complete your first lesson.</p>
-</div>
-
-<div class="achievement" id="badge2">
-<div class="achievement-icon">🔥</div>
-<strong>Getting Serious</strong>
-<p>Complete 3 lessons.</p>
-</div>
-
-<div class="achievement" id="badge3">
-<div class="achievement-icon">🏆</div>
-<strong>ZAIDORA Scholar</strong>
-<p>Complete all lessons.</p>
-</div>
-
-</div>
-
-</section>
-
-
-<!-- TOOLS -->
-
-<section id="tools">
-
-<div class="section-title reveal">
-<small>Utility</small>
-<h2>Smart Tools</h2>
-<p>
-Simple tools that work directly inside your browser.
-</p>
-</div>
-
-<div class="tools-grid">
-
-<div class="tool reveal">
-<h3>🧮 Calculator</h3>
-
-<input type="number" id="a" placeholder="First number">
-<input type="number" id="b" placeholder="Second number">
-
-<div class="buttons">
-<button class="btn secondary" onclick="calc('+')">+</button>
-<button class="btn secondary" onclick="calc('-')">−</button>
-<button class="btn secondary" onclick="calc('*')">×</button>
-<button class="btn secondary" onclick="calc('/')">÷</button>
-</div>
-
-<div id="calcResult" class="tool-result">
-Result will appear here.
-</div>
-</div>
-
-
-<div class="tool reveal">
-
-<h3>🎂 Age Calculator</h3>
-
-<input type="date" id="birthDate">
-
-<button class="btn primary"
-onclick="calculateAge()">
-Calculate Age
-</button>
-
-<div id="ageResult" class="tool-result">
-Your age will appear here.
-</div>
-
-</div>
-
-
-<div class="tool reveal">
-
-<h3>🔢 Word Counter</h3>
-
-<textarea
-id="wordText"
-rows="5"
-placeholder="Type or paste text..."></textarea>
-
-<div id="wordResult" class="tool-result">
-0 words • 0 characters
-</div>
-
-</div>
-
-
-<div class="tool reveal">
-
-<h3>📏 Unit Converter</h3>
-
-<input
-type="number"
-id="km"
-placeholder="Kilometers">
-
-<button class="btn primary"
-onclick="convertKm()">
-Convert to Miles
-</button>
-
-<div id="unitResult" class="tool-result">
-Result will appear here.
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- NOTES -->
-
-<section id="notes">
-
-<div class="section-title reveal">
-<small>Personal</small>
-<h2>My Notes</h2>
-<p>
-Your notes are saved locally in this browser.
-</p>
-</div>
-
-<div class="notes reveal">
-
-<textarea
-id="notesArea"
-placeholder="Write your notes here..."></textarea>
-
-<div class="buttons">
-
-<button class="btn primary"
-onclick="saveNotes()">
-💾 Save Notes
-</button>
-
-<button class="btn secondary"
-onclick="clearNotes()">
-🗑️ Clear
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- DAILY TIP -->
-
-<section>
-
-<div class="tip reveal">
-
-<div class="tip-icon">💡</div>
-
-<h2>Daily Knowledge Tip</h2>
-
-<p id="dailyTip">
-Loading today's tip...
-</p>
-
-<button class="btn primary"
-onclick="newTip()"
-style="margin-top:22px">
-Next Tip →
-</button>
-
-</div>
-
-</section>
-
-
-<!-- FAQ -->
-
-<section id="faq">
-
-<div class="section-title reveal">
-<small>Questions</small>
-<h2>Frequently Asked Questions</h2>
-</div>
-
-<div class="faq">
-
-<details class="reveal">
-<summary>What is ZAIDORA?</summary>
-<p>
-ZAIDORA is a learning and useful-resource platform
-created to make knowledge and helpful tools easier to access.
-</p>
-</details>
-
-<details class="reveal">
-<summary>Is ZAIDORA free?</summary>
-<p>
-The current version is designed as a free platform.
-</p>
-</details>
-
-<details class="reveal">
-<summary>Can I learn programming here?</summary>
-<p>
-Yes. ZAIDORA includes beginner-friendly HTML, CSS,
-JavaScript and Python learning content.
-</p>
-</details>
-
-<details class="reveal">
-<summary>Is my progress saved?</summary>
-<p>
-Yes. Lesson progress is saved locally in your browser
-using localStorage.
-</p>
-</details>
-
-<details class="reveal">
-<summary>Are my notes uploaded to a server?</summary>
-<p>
-No. Notes are stored locally in your browser.
-</p>
-</details>
-
-</div>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-<div class="contact reveal">
-
-<h2>
-Let's Make ZAIDORA Better 🚀
-</h2>
-
-<p>
-Have an idea for a useful feature, lesson or tool?
-Send your suggestion and help shape the future of ZAIDORA.
-</p>
-
-<!-- Replace the email below with your own feedback email -->
-<a
-href="mailto:your-email@example.com"
-class="btn primary">
-✉️ Send Suggestion
-</a>
-
-</div>
+    </div>
 
 </section>
 
 </main>
 
-
 <footer>
-
-<p>
-© <span id="year"></span>
-<strong>ZAIDORA</strong>
-</p>
-
-<p style="margin-top:8px">
-Knowledge • Help • Opportunity
-</p>
-
+    © 2026 ZAIDORA • Learn. Grow. Achieve.
 </footer>
-
-<div class="toast" id="toast"></div>
 
 
 <script>
 
-/* YEAR */
+/* PROFILE FORM */
+const form = document.getElementById("profileForm");
 
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-
-/* MOBILE MENU */
-
-const menuBtn =
-document.getElementById("menuBtn");
-
-const navLinks =
-document.getElementById("navLinks");
-
-menuBtn.onclick=()=>{
-  navLinks.classList.toggle("open");
-};
-
-document.querySelectorAll(".nav-links a")
-.forEach(link=>{
-  link.onclick=()=>{
-    navLinks.classList.remove("open");
-  };
-});
-
-
-/* THEME */
-
-const themeBtn =
-document.getElementById("themeBtn");
-
-if(localStorage.getItem("zaidora-theme")==="light"){
-  document.body.classList.add("light");
-  themeBtn.textContent="☀️";
-}
-
-themeBtn.onclick=()=>{
-
-  document.body.classList.toggle("light");
-
-  const light =
-  document.body.classList.contains("light");
-
-  themeBtn.textContent =
-  light ? "☀️" : "🌙";
-
-  localStorage.setItem(
-    "zaidora-theme",
-    light ? "light" : "dark"
-  );
-};
-
-
-/* SEARCH */
-
-const search =
-document.getElementById("search");
-
-const searchable =
-document.querySelectorAll(".searchable");
-
-search.addEventListener("input",()=>{
-
-  const value =
-  search.value.toLowerCase().trim();
-
-  searchable.forEach(card=>{
-
-    const text =
-    card.dataset.search.toLowerCase();
-
-    card.style.display =
-    text.includes(value) ? "" : "none";
-
-  });
-
-});
-
-
-/* LESSON SYSTEM */
-
-const lessons={
-  html:{
-    title:"🌐 HTML Basics",
-    text:"HTML creates the structure of a webpage. Learn headings, paragraphs, links, images and sections."
-  },
-
-  css:{
-    title:"🎨 CSS Basics",
-    text:"CSS controls how a webpage looks. Learn colors, spacing, fonts, layouts and responsive design."
-  },
-
-  javascript:{
-    title:"⚡ JavaScript Basics",
-    text:"JavaScript adds interaction to webpages. Learn variables, functions, conditions and events."
-  },
-
-  python:{
-    title:"🐍 Python Basics",
-    text:"Python is a beginner-friendly programming language. Learn variables, conditions, loops and functions."
-  }
-};
-
-let completedLessons =
-JSON.parse(
-  localStorage.getItem("zaidora-completed-lessons") || "[]"
-);
-
-function openLesson(id){
-
-  const lesson=lessons[id];
-
-  if(!lesson)return;
-
-  const alreadyDone =
-  completedLessons.includes(id);
-
-  const message =
-  lesson.title+
-  "\n\n"+
-  lesson.text+
-  "\n\n"+
-  (alreadyDone
-    ? "You have already completed this lesson. 🎉"
-    : "Click OK to mark this lesson as completed.");
-
-  if(!alreadyDone){
-
-    const confirmComplete =
-    confirm(message+"\n\nMark as completed?");
-
-    if(confirmComplete){
-      completeLesson(id);
-    }
-
-  }else{
-    alert(message);
-  }
-}
-
-function completeLesson(id){
-
-  if(!completedLessons.includes(id)){
-    completedLessons.push(id);
-
-    localStorage.setItem(
-      "zaidora-completed-lessons",
-      JSON.stringify(completedLessons)
-    );
-
-    toast("Lesson completed! 🎉");
-
-    updateProgress();
-  }
-}
-
-
-/* PROGRESS */
-
-const totalLessonNumber =
-Object.keys(lessons).length;
-
-document.getElementById("totalLessons")
-.textContent=totalLessonNumber;
-
-function updateProgress(){
-
-  const completed =
-  completedLessons.length;
-
-  const percent =
-  Math.round(
-    (completed/totalLessonNumber)*100
-  );
-
-  document.getElementById("lessonsCount")
-  .textContent=completed;
-
-  document.getElementById("progressText")
-  .textContent=
-  percent+"% completed";
-
-  document.getElementById("progressFill")
-  .style.width=percent+"%";
-
-  document.getElementById("heroProgress")
-  .style.setProperty(
-    "--progress",
-    percent+"%"
-  );
-
-  document.getElementById("heroProgressNumber")
-  .textContent=
-  percent+"%";
-
-  document.querySelectorAll(".lesson")
-  .forEach(card=>{
-
-    const id=card.dataset.lesson;
-
-    card.classList.toggle(
-      "completed",
-      completedLessons.includes(id)
-    );
-
-  });
-
-  updateAchievements();
-}
-
-
-/* ACHIEVEMENTS */
-
-function updateAchievements(){
-
-  const completed =
-  completedLessons.length;
-
-  const badge1 =
-  document.getElementById("badge1");
-
-  const badge2 =
-  document.getElementById("badge2");
-
-  const badge3 =
-  document.getElementById("badge3");
-
-  badge1.classList.toggle(
-    "unlocked",
-    completed>=1
-  );
-
-  badge2.classList.toggle(
-    "unlocked",
-    completed>=3
-  );
-
-  badge3.classList.toggle(
-    "unlocked",
-    completed>=totalLessonNumber
-  );
-
-  let count=0;
-
-  if(completed>=1)count++;
-  if(completed>=3)count++;
-  if(completed>=totalLessonNumber)count++;
-
-  document.getElementById("achievementCount")
-  .textContent=count;
-}
-
-
-/* CALCULATOR */
-
-function calc(operator){
-
-  const a =
-  parseFloat(
-    document.getElementById("a").value
-  );
-
-  const b =
-  parseFloat(
-    document.getElementById("b").value
-  );
-
-  const result =
-  document.getElementById("calcResult");
-
-  if(Number.isNaN(a)||Number.isNaN(b)){
-    result.textContent=
-    "Please enter both numbers.";
-    return;
-  }
-
-  let answer;
-
-  if(operator==="+")answer=a+b;
-  if(operator==="-")answer=a-b;
-  if(operator==="*")answer=a*b;
-
-  if(operator==="/"){
-
-    if(b===0){
-      result.textContent=
-      "Cannot divide by zero.";
-      return;
-    }
-
-    answer=a/b;
-  }
-
-  result.textContent=
-  "Result: "+answer;
-}
-
-
-/* AGE CALCULATOR */
-
-function calculateAge(){
-
-  const input =
-  document.getElementById("birthDate").value;
-
-  const result =
-  document.getElementById("ageResult");
-
-  if(!input){
-    result.textContent=
-    "Please select your birth date.";
-    return;
-  }
-
-  const birth =
-  new Date(input);
-
-  const today =
-  new Date();
-
-  let age =
-  today.getFullYear()-
-  birth.getFullYear();
-
-  const month =
-  today.getMonth()-
-  birth.getMonth();
-
-  if(
-    month<0 ||
-    (month===0 &&
-     today.getDate()<birth.getDate())
-  ){
-    age--;
-  }
-
-  if(age<0){
-    result.textContent=
-    "Please enter a valid date.";
-    return;
-  }
-
-  result.textContent=
-  "Age: "+age+" years";
-}
-
-
-/* WORD COUNTER */
-
-const wordText =
-document.getElementById("wordText");
-
-const wordResult =
-document.getElementById("wordResult");
-
-wordText.addEventListener("input",()=>{
-
-  const text =
-  wordText.value.trim();
-
-  const words =
-  text
-  ? text.split(/\s+/).length
-  : 0;
-
-  const chars =
-  wordText.value.length;
-
-  wordResult.textContent =
-  words+
-  " words • "+
-  chars+
-  " characters";
-});
-
-
-/* UNIT CONVERTER */
-
-function convertKm(){
-
-  const km =
-  parseFloat(
-    document.getElementById("km").value
-  );
-
-  const result =
-  document.getElementById("unitResult");
-
-  if(Number.isNaN(km)){
-    result.textContent=
-    "Enter kilometers.";
-    return;
-  }
-
-  const miles=km*0.621371;
-
-  result.textContent=
-  km+
-  " km = "+
-  miles.toFixed(3)+
-  " miles";
-}
-
-
-/* NOTES */
-
-const notesArea =
-document.getElementById("notesArea");
-
-notesArea.value =
-localStorage.getItem("zaidora-notes") || "";
-
-function saveNotes(){
-
-  localStorage.setItem(
-    "zaidora-notes",
-    notesArea.value
-  );
-
-  toast("Notes saved successfully! 💾");
-}
-
-function clearNotes(){
-
-  if(confirm("Clear your notes?")){
-
-    notesArea.value="";
-
-    localStorage.removeItem(
-      "zaidora-notes"
-    );
-
-    toast("Notes cleared.");
-  }
-}
-
-
-/* DAILY TIPS */
-
-const tips=[
-
-"Learn one small thing every day. Consistency beats speed.",
-
-"Practice coding by building small projects instead of only watching tutorials.",
-
-"Keep your important learning notes organized so you can revise them easily.",
-
-"Ask questions when you are stuck. Understanding the problem is part of learning.",
-
-"Build skills that solve real problems. Useful skills create useful opportunities.",
-
-"Take breaks while studying. Good learning needs focus and rest.",
-
-"Start small, improve regularly and don't be afraid of mistakes."
-
-];
-
-let tipIndex =
-new Date().getDate()%tips.length;
-
-const dailyTip =
-document.getElementById("dailyTip");
-
-function showTip(){
-  dailyTip.textContent=tips[tipIndex];
-}
-
-function newTip(){
-
-  tipIndex++;
-
-  if(tipIndex>=tips.length)
-    tipIndex=0;
-
-  showTip();
-}
-
-showTip();
-
-
-/* COPY CODE */
-
-function copyCode(){
-
-  const code =
-`<!DOCTYPE html>
-<html>
-<head>
-  <title>My First Website</title>
-</head>
-<body>
-  <h1>Hello ZAIDORA! 🚀</h1>
-  <p>I am learning web development.</p>
-</body>
-</html>`;
-
-  if(navigator.clipboard){
-
-    navigator.clipboard
-    .writeText(code)
-    .then(()=>{
-      toast("Code copied! 📋");
-    })
-    .catch(()=>{
-      toast("Copy failed. Try again.");
-    });
-
-  }else{
-
-    toast("Clipboard is not supported.");
-
-  }
-}
-
-
-/* TOAST */
-
-let toastTimer;
-
-function toast(message){
-
-  const box =
-  document.getElementById("toast");
-
-  box.textContent=message;
-
-  box.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer =
-  setTimeout(()=>{
-    box.classList.remove("show");
-  },2500);
-}
-
-
-/* SCROLL REVEAL */
-
-const reveals =
-document.querySelectorAll(".reveal");
-
-const observer =
-new IntersectionObserver(
-entries=>{
-
-  entries.forEach(entry=>{
-
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-    }
-
-  });
-
-},
-{threshold:.12}
-);
-
-reveals.forEach(el=>{
-  observer.observe(el);
-});
-
-
-/* MOUSE GLOW */
-
-const glow =
-document.getElementById("glow");
-
-document.addEventListener("mousemove",e=>{
-
-  glow.style.left =
-  e.clientX+"px";
-
-  glow.style.top =
-  e.clientY+"px";
-
-});
-
-
-/* PARTICLES */
-
-const canvas =
-document.getElementById("particles");
-
-const ctx =
-canvas.getContext("2d");
-
-let particles=[];
-
-function resize(){
-
-  canvas.width=window.innerWidth;
-  canvas.height=window.innerHeight;
-
-}
-
-resize();
-
-window.addEventListener(
-"resize",
-resize
-);
-
-function createParticles(){
-
-  particles=[];
-
-  const count =
-  Math.min(
-    70,
-    Math.floor(window.innerWidth/18)
-  );
-
-  for(let i=0;i<count;i++){
-
-    particles.push({
-
-      x:Math.random()*canvas.width,
-      y:Math.random()*canvas.height,
-      r:Math.random()*1.7+.4,
-      dx:(Math.random()-.5)*.35,
-      dy:(Math.random()-.5)*.35
-
-    });
-
-  }
-}
-
-createParticles();
-
-function animate(){
-
-  ctx.clearRect(
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
-
-  particles.forEach(p=>{
-
-    p.x+=p.dx;
-    p.y+=p.dy;
-
-    if(p.x<0)p.x=canvas.width;
-    if(p.x>canvas.width)p.x=0;
-
-    if(p.y<0)p.y=canvas.height;
-    if(p.y>canvas.height)p.y=0;
-
-    ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.r,
-      0,
-      Math.PI*2
-    );
-
-    ctx.globalAlpha=.3;
-
-    ctx.fillStyle =
-    document.body.classList.contains("light")
-    ? "#555"
-    : "#fff";
-
-    ctx.fill();
-
-  });
-
-  ctx.globalAlpha=1;
-
-  requestAnimationFrame(animate);
-}
-
-animate();
-
-
-/* KEYBOARD SEARCH SHORTCUT */
-
-document.addEventListener("keydown",e=>{
-
-  if(
-    e.key==="/" &&
-    document.activeElement.tagName!=="INPUT" &&
-    document.activeElement.tagName!=="TEXTAREA"
-  ){
+form.addEventListener("submit", function(e){
 
     e.preventDefault();
-    search.focus();
 
-  }
+    const user = {
+
+        name: document.getElementById("name").value.trim(),
+
+        mobile: document.getElementById("mobile").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        gender: document.getElementById("gender").value,
+
+        age: document.getElementById("age").value,
+
+        progress: 35
+
+    };
+
+    localStorage.setItem(
+        "zaidoraUser",
+        JSON.stringify(user)
+    );
+
+    showDashboard(user);
 
 });
 
 
-/* INITIALIZE PROGRESS */
+/* SHOW DASHBOARD */
+function showDashboard(user){
 
-updateProgress();
+    document.getElementById("loginCard").style.display = "none";
+
+    document.getElementById("dashboard").style.display = "block";
+
+    document.getElementById("displayName").textContent =
+        user.name;
+
+    document.getElementById("displayName2").textContent =
+        user.name;
+
+    document.getElementById("displayMobile").textContent =
+        user.mobile;
+
+    document.getElementById("displayEmail").textContent =
+        user.email;
+
+    document.getElementById("displayGender").textContent =
+        user.gender;
+
+    document.getElementById("displayAge").textContent =
+        user.age;
+
+    const progress =
+        Number(user.progress) || 0;
+
+    setTimeout(function(){
+
+        document.getElementById("progressFill").style.width =
+            progress + "%";
+
+        document.getElementById("percent").textContent =
+            progress + "%";
+
+    },300);
+}
+
+
+/* LOGOUT */
+function logout(){
+
+    localStorage.removeItem("zaidoraUser");
+
+    document.getElementById("dashboard").style.display =
+        "none";
+
+    document.getElementById("loginCard").style.display =
+        "block";
+
+    form.reset();
+
+}
+
+
+/* AUTO LOGIN */
+window.addEventListener("load", function(){
+
+    const saved =
+        localStorage.getItem("zaidoraUser");
+
+    if(saved){
+
+        try{
+
+            const user =
+                JSON.parse(saved);
+
+            showDashboard(user);
+
+        }catch(error){
+
+            localStorage.removeItem("zaidoraUser");
+
+        }
+
+    }
+
+});
 
 </script>
 
