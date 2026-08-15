@@ -1,1545 +1,2174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description"
-        content="ZAIDORA - Knowledge, Help & Opportunity. A modern platform for students and beginners.">
-
-  <meta name="keywords"
-        content="ZAIDORA, study help, coding help, career help, useful tools, learning">
-
-  <meta name="author" content="ZAIDORA">
-
-  <meta name="theme-color" content="#0b1020">
-
-  <title>ZAIDORA — Knowledge • Help • Opportunity</title>
-
-  <style>
-
-    /* =========================
-       GLOBAL
-    ========================== */
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    :root {
-      --bg: #070b16;
-      --bg2: #0d1324;
-      --card: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.12);
-      --text: #ffffff;
-      --muted: #aab2c5;
-      --primary: #7c5cff;
-      --secondary: #00d4ff;
-      --shadow: 0 20px 60px rgba(0,0,0,.35);
-    }
-
-    body.light {
-      --bg: #f5f7ff;
-      --bg2: #ffffff;
-      --card: rgba(0,0,0,0.04);
-      --border: rgba(0,0,0,0.1);
-      --text: #111827;
-      --muted: #5b6475;
-      --shadow: 0 20px 50px rgba(30,40,80,.12);
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at 10% 10%, rgba(124,92,255,.16), transparent 30%),
-        radial-gradient(circle at 90% 20%, rgba(0,212,255,.12), transparent 28%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      transition: .35s ease;
-      overflow-x: hidden;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    /* =========================
-       BACKGROUND
-    ========================== */
-
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .glow {
-      position: fixed;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle,
-        rgba(124,92,255,.18),
-        transparent 70%);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: -1;
-    }
-
-    /* =========================
-       NAVBAR
-    ========================== */
-
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      backdrop-filter: blur(18px);
-      background: rgba(7,11,22,.72);
-      border-bottom: 1px solid var(--border);
-    }
-
-    body.light header {
-      background: rgba(245,247,255,.78);
-    }
-
-    nav {
-      max-width: 1200px;
-      margin: auto;
-      padding: 16px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg,
-        var(--primary),
-        var(--secondary));
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 14px;
-      transition: .25s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .theme-btn {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .menu-btn {
-      display: none;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    /* =========================
-       HERO
-    ========================== */
-
-    .hero {
-      min-height: 100vh;
-      max-width: 1200px;
-      margin: auto;
-      padding: 150px 22px 80px;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 50px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 9px 15px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 30px;
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(48px, 8vw, 88px);
-      line-height: .95;
-      letter-spacing: -4px;
-      margin-bottom: 25px;
-    }
-
-    .gradient {
-      background: linear-gradient(90deg,
-        var(--primary),
-        var(--secondary));
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 620px;
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 17px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .btn {
-      border: none;
-      padding: 14px 22px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: .3s;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg,
-        var(--primary),
-        var(--secondary));
-      color: white;
-      box-shadow: 0 12px 35px rgba(124,92,255,.25);
-    }
-
-    .btn-secondary {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-    }
-
-    /* =========================
-       HERO CARD
-    ========================== */
-
-    .hero-card {
-      position: relative;
-      padding: 35px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 30px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(15px);
-      animation: floating 4s ease-in-out infinite;
-    }
-
-    @keyframes floating {
-      0%,100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-12px);
-      }
-    }
-
-    .orb {
-      width: 150px;
-      height: 150px;
-      margin: auto;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 55px;
-      background:
-        radial-gradient(circle,
-          rgba(0,212,255,.35),
-          rgba(124,92,255,.18),
-          transparent 70%);
-      border: 1px solid var(--border);
-    }
-
-    .hero-card h2 {
-      text-align: center;
-      margin-top: 25px;
-      font-size: 28px;
-    }
-
-    .hero-card p {
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 10px;
-      margin-top: 28px;
-    }
-
-    .mini-stat {
-      text-align: center;
-      padding: 15px 5px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-    }
-
-    .mini-stat strong {
-      display: block;
-      font-size: 20px;
-    }
-
-    .mini-stat span {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    /* =========================
-       SECTIONS
-    ========================== */
-
-    section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 90px 22px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-title span {
-      color: var(--secondary);
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-    }
-
-    .section-title h2 {
-      font-size: clamp(32px, 5vw, 52px);
-      margin-top: 10px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      margin: 12px auto 0;
-      max-width: 600px;
-      line-height: 1.7;
-    }
-
-    /* =========================
-       SEARCH
-    ========================== */
-
-    .search-box {
-      max-width: 700px;
-      margin: 0 auto 40px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 17px 22px;
-      border-radius: 15px;
-      border: 1px solid var(--border);
-      outline: none;
-      background: var(--card);
-      color: var(--text);
-      backdrop-filter: blur(10px);
-    }
-
-    .search-box input::placeholder {
-      color: var(--muted);
-    }
-
-    /* =========================
-       CARDS
-    ========================== */
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: var(--card);
-      transition: .3s;
-      backdrop-filter: blur(12px);
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(124,92,255,.5);
-      box-shadow: var(--shadow);
-    }
-
-    .icon {
-      width: 55px;
-      height: 55px;
-      display: grid;
-      place-items: center;
-      font-size: 25px;
-      border-radius: 15px;
-      background: rgba(124,92,255,.12);
-      margin-bottom: 20px;
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      font-size: 21px;
-    }
-
-    .card p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .card-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: var(--secondary);
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    /* =========================
-       TOOL SECTION
-    ========================== */
-
-    .tool-box {
-      max-width: 650px;
-      margin: auto;
-      padding: 30px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 25px;
-      box-shadow: var(--shadow);
-    }
-
-    .tool-box input {
-      width: 100%;
-      padding: 15px;
-      margin: 8px 0;
-      border: 1px solid var(--border);
-      background: var(--bg2);
-      color: var(--text);
-      border-radius: 10px;
-      outline: none;
-    }
-
-    .tool-buttons {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .tool-buttons button {
-      padding: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .tool-buttons button:hover {
-      background: var(--primary);
-      color: white;
-    }
-
-    #result {
-      text-align: center;
-      font-size: 28px;
-      font-weight: bold;
-      margin-top: 25px;
-      color: var(--secondary);
-      min-height: 35px;
-    }
-
-    /* =========================
-       FAQ
-    ========================== */
-
-    .faq {
-      max-width: 800px;
-      margin: auto;
-    }
-
-    details {
-      padding: 20px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 15px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    details p {
-      color: var(--muted);
-      line-height: 1.7;
-      margin-top: 12px;
-    }
-
-    /* =========================
-       CONTACT
-    ========================== */
-
-    .contact-box {
-      text-align: center;
-      padding: 55px 25px;
-      border-radius: 30px;
-      background:
-        linear-gradient(
-          135deg,
-          rgba(124,92,255,.15),
-          rgba(0,212,255,.08)
-        );
-      border: 1px solid var(--border);
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 15px auto 25px;
-      line-height: 1.7;
-    }
-
-    /* =========================
-       FOOTER
-    ========================== */
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 22px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    footer strong {
-      color: var(--text);
-    }
-
-    /* =========================
-       SCROLL REVEAL
-    ========================== */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: .8s ease;
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =========================
-       RESPONSIVE
-    ========================== */
-
-    @media(max-width:850px) {
-
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero p {
-        margin: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .cards {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 15px;
-        right: 15px;
-        padding: 20px;
-        flex-direction: column;
-        background: var(--bg2);
-        border: 1px solid var(--border);
-        border-radius: 15px;
-      }
-
-      .nav-links.show {
-        display: flex;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .theme-btn {
-        margin-left: auto;
-      }
-    }
-
-    @media(max-width:600px) {
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 130px;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
-
-      .mini-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .tool-buttons {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      section {
-        padding: 70px 18px;
-      }
-
-      .hero-card {
-        padding: 25px;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="ZAIDORA — Knowledge, Help & Opportunity. Learn, explore useful tools and build your skills.">
+
+<meta name="keywords"
+content="ZAIDORA, study help, coding, HTML, CSS, Python, career, tools, learning">
+
+<meta name="author" content="ZAIDORA">
+
+<meta name="theme-color" content="#080b16">
+
+<title>ZAIDORA — Knowledge • Help • Opportunity</title>
+
+<style>
+
+/* =====================================================
+   ROOT
+===================================================== */
+
+:root{
+  --bg:#070a12;
+  --bg2:#0d1220;
+  --card:rgba(255,255,255,.055);
+  --card2:rgba(255,255,255,.08);
+  --text:#fff;
+  --muted:#aab2c5;
+  --border:rgba(255,255,255,.12);
+  --primary:#7c5cff;
+  --secondary:#00d9ff;
+  --success:#35e58a;
+  --danger:#ff637d;
+  --shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+body.light{
+  --bg:#f5f7ff;
+  --bg2:#fff;
+  --card:rgba(0,0,0,.035);
+  --card2:rgba(0,0,0,.06);
+  --text:#111827;
+  --muted:#5f687a;
+  --border:rgba(0,0,0,.1);
+  --shadow:0 20px 60px rgba(40,50,100,.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(124,92,255,.15),transparent 30%),
+    radial-gradient(circle at 90% 15%,rgba(0,217,255,.10),transparent 28%),
+    var(--bg);
+  color:var(--text);
+  transition:.3s;
+  overflow-x:hidden;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,textarea,select{
+  font:inherit;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+}
+
+.glow{
+  position:fixed;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(124,92,255,.16),transparent 70%);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:-2;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:999;
+  background:rgba(7,10,18,.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+body.light header{
+  background:rgba(245,247,255,.8);
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  gap:22px;
+  margin-left:auto;
+  align-items:center;
+}
+
+.nav-links a{
+  color:var(--muted);
+  font-size:14px;
+  transition:.25s;
+}
+
+.nav-links a:hover{
+  color:var(--text);
+}
+
+.icon-btn{
+  width:40px;
+  height:40px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.menu-btn{
+  display:none;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:9px 12px;
+  border-radius:10px;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+  max-width:1200px;
+  min-height:100vh;
+  margin:auto;
+  padding:150px 20px 80px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:50px;
+}
+
+.badge{
+  display:inline-block;
+  padding:9px 15px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--card);
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:clamp(48px,8vw,88px);
+  line-height:.95;
+  letter-spacing:-4px;
+  margin-bottom:25px;
+}
+
+.gradient{
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:620px;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:17px;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.btn{
+  border:0;
+  padding:14px 21px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.3s;
+  display:inline-block;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+.primary{
+  color:#fff;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  box-shadow:0 15px 40px rgba(124,92,255,.22);
+}
+
+.secondary{
+  color:var(--text);
+  background:var(--card);
+  border:1px solid var(--border);
+}
+
+/* =====================================================
+   HERO DASHBOARD
+===================================================== */
+
+.dashboard{
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:28px;
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  box-shadow:var(--shadow);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.dashboard-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
+
+.live{
+  color:var(--success);
+  font-size:12px;
+}
+
+.live::before{
+  content:"";
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--success);
+  margin-right:7px;
+  box-shadow:0 0 12px var(--success);
+}
+
+.progress-ring{
+  width:160px;
+  height:160px;
+  margin:20px auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:
+    conic-gradient(var(--secondary) 72%,rgba(255,255,255,.08) 0);
+  position:relative;
+}
+
+.progress-ring::after{
+  content:"";
+  position:absolute;
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:var(--bg2);
+}
+
+.progress-number{
+  position:relative;
+  z-index:2;
+  font-size:32px;
+  font-weight:900;
+}
+
+.dashboard h3{
+  text-align:center;
+}
+
+.dashboard-sub{
+  text-align:center;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.dashboard-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:25px;
+}
+
+.stat{
+  padding:14px 5px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-align:center;
+  background:var(--card);
+}
+
+.stat strong{
+  display:block;
+  font-size:20px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:90px 20px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.section-title small{
+  color:var(--secondary);
+  text-transform:uppercase;
+  letter-spacing:3px;
+}
+
+.section-title h2{
+  font-size:clamp(32px,5vw,52px);
+  margin-top:10px;
+}
+
+.section-title p{
+  max-width:650px;
+  margin:12px auto 0;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search{
+  max-width:720px;
+  margin:0 auto 35px;
+}
+
+.search input{
+  width:100%;
+  padding:17px 20px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+  border-radius:15px;
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  padding:26px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:var(--card);
+  transition:.3s;
+  backdrop-filter:blur(12px);
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  box-shadow:var(--shadow);
+  border-color:rgba(124,92,255,.45);
+}
+
+.card-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:rgba(124,92,255,.12);
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+
+.card-link{
+  display:inline-block;
+  margin-top:17px;
+  color:var(--secondary);
+  font-size:13px;
+  font-weight:bold;
+}
+
+/* =====================================================
+   STUDY LIBRARY
+===================================================== */
+
+.lesson{
+  position:relative;
+}
+
+.level{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:10px;
+  padding:6px 9px;
+  border-radius:20px;
+  background:rgba(0,217,255,.1);
+  color:var(--secondary);
+}
+
+.lesson button{
+  margin-top:18px;
+}
+
+/* =====================================================
+   CODING
+===================================================== */
+
+.code-box{
+  background:#05070d;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.code-head{
+  padding:12px 16px;
+  display:flex;
+  gap:7px;
+  border-bottom:1px solid var(--border);
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#777;
+}
+
+pre{
+  padding:22px;
+  overflow:auto;
+  color:#d9e4ff;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* =====================================================
+   TOOLS
+===================================================== */
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.tool{
+  padding:28px;
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:22px;
+}
+
+.tool h3{
+  margin-bottom:18px;
+}
+
+.tool input,
+.tool select,
+.tool textarea{
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+  background:var(--bg2);
+  color:var(--text);
+}
+
+.tool-result{
+  margin-top:15px;
+  min-height:30px;
+  color:var(--secondary);
+  font-weight:bold;
+}
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+.notes{
+  max-width:800px;
+  margin:auto;
+}
+
+.notes textarea{
+  width:100%;
+  min-height:220px;
+  padding:18px;
+  border-radius:18px;
+  resize:vertical;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  outline:none;
+  line-height:1.7;
+}
+
+.note-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+/* =====================================================
+   DAILY TIP
+===================================================== */
+
+.tip{
+  padding:45px 25px;
+  text-align:center;
+  border-radius:28px;
+  border:1px solid var(--border);
+  background:
+    linear-gradient(135deg,
+    rgba(124,92,255,.14),
+    rgba(0,217,255,.07));
+}
+
+.tip-icon{
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+.tip p{
+  max-width:700px;
+  margin:15px auto 0;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+.faq{
+  max-width:800px;
+  margin:auto;
+}
+
+details{
+  padding:19px;
+  margin-bottom:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:15px;
+}
+
+summary{
+  cursor:pointer;
+  font-weight:bold;
+}
+
+details p{
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:12px;
+}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact{
+  text-align:center;
+  padding:55px 20px;
+  border-radius:28px;
+  border:1px solid var(--border);
+  background:var(--card);
+}
+
+.contact p{
+  max-width:620px;
+  margin:14px auto 25px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+  border-top:1px solid var(--border);
+  padding:30px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+
+footer strong{
+  color:var(--text);
+}
+
+/* =====================================================
+   REVEAL
+===================================================== */
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  padding:13px 20px;
+  background:var(--bg2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  z-index:2000;
+  transition:.3s;
+  box-shadow:var(--shadow);
+}
+
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:850px){
+
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .hero p{
+    margin:auto;
+  }
+
+  .buttons{
+    justify-content:center;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .tools-grid{
+    grid-template-columns:1fr;
+  }
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:15px;
+    right:15px;
+    padding:20px;
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:16px;
+    flex-direction:column;
+  }
+
+  .nav-links.open{
+    display:flex;
+  }
+
+  .menu-btn{
+    display:block;
+    margin-left:0;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .hero{
+    padding-top:125px;
+  }
+
+  .hero h1{
+    letter-spacing:-2px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard-stats{
+    grid-template-columns:1fr;
+  }
+
+  section{
+    padding:70px 17px;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- Background -->
-  <canvas id="particles"></canvas>
-  <div class="glow" id="glow"></div>
+<canvas id="particles"></canvas>
+<div class="glow" id="glow"></div>
 
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
 
-  <!-- =========================
-       NAVBAR
-  ========================== -->
+<header>
 
-  <header>
+<nav>
 
-    <nav>
+<a href="#home" class="logo">ZAIDORA</a>
 
-      <a href="#home" class="logo">
-        ZAIDORA
-      </a>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#help">Help</a>
+<a href="#learn">Learn</a>
+<a href="#tools">Tools</a>
+<a href="#notes">Notes</a>
+<a href="#faq">FAQ</a>
+</div>
 
-      <div class="nav-links" id="navLinks">
+<button class="icon-btn" id="themeBtn">🌙</button>
 
-        <a href="#home">Home</a>
-        <a href="#help">Help</a>
-        <a href="#tools">Tools</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
+<button class="menu-btn" id="menuBtn">☰</button>
 
-      </div>
+</nav>
 
-      <button class="theme-btn"
-              id="themeBtn"
-              aria-label="Toggle theme">
-        🌙
-      </button>
+</header>
 
-      <button class="menu-btn"
-              id="menuBtn"
-              aria-label="Open menu">
-        ☰
-      </button>
 
-    </nav>
+<!-- =====================================================
+     HERO
+===================================================== -->
 
-  </header>
+<main id="home">
 
+<div class="hero">
 
-  <!-- =========================
-       HERO
-  ========================== -->
+<div class="reveal">
 
-  <main id="home">
+<div class="badge">
+✨ ZAIDORA v2 • Learn. Grow. Help.
+</div>
 
-    <div class="hero">
+<h1>
+Your place for
+<br>
+<span class="gradient">knowledge.</span>
+</h1>
 
-      <div class="hero-content reveal">
+<p>
+Learn useful skills, explore helpful resources,
+use simple tools and take one step forward every day.
+</p>
 
-        <div class="badge">
-          ✨ Welcome to ZAIDORA
-        </div>
+<div class="buttons">
 
-        <h1>
-          Knowledge.
-          <br>
-          <span class="gradient">Help.</span>
-          <br>
-          Opportunity.
-        </h1>
+<a href="#help" class="btn primary">
+Explore ZAIDORA 🚀
+</a>
 
-        <p>
-          ZAIDORA is a modern platform created to make
-          learning, useful information and helpful tools
-          easier to access for everyone.
-        </p>
+<a href="#learn" class="btn secondary">
+Start Learning 📚
+</a>
 
-        <div class="hero-buttons">
+</div>
 
-          <a href="#help"
-             class="btn btn-primary">
-            Explore Help 🚀
-          </a>
+</div>
 
-          <a href="#tools"
-             class="btn btn-secondary">
-            Try Tools 🛠️
-          </a>
 
-        </div>
+<div class="dashboard reveal">
 
-      </div>
+<div class="dashboard-top">
+<strong>Learning Dashboard</strong>
+<span class="live">Online</span>
+</div>
 
+<div class="progress-ring">
+<span class="progress-number">72%</span>
+</div>
 
-      <div class="hero-card reveal">
+<h3>Your Learning Journey</h3>
 
-        <div class="orb">
-          ✨
-        </div>
+<p class="dashboard-sub">
+Small progress every day becomes big progress.
+</p>
 
-        <h2>
-          Welcome to ZAIDORA
-        </h2>
+<div class="dashboard-stats">
 
-        <p>
-          Learn something new.
-          Solve problems.
-          Move forward.
-        </p>
+<div class="stat">
+<strong id="lessonsCount">0</strong>
+<span>Lessons</span>
+</div>
 
-        <div class="mini-stats">
+<div class="stat">
+<strong>5</strong>
+<span>Categories</span>
+</div>
 
-          <div class="mini-stat">
-            <strong>5+</strong>
-            <span>Help Areas</span>
-          </div>
+<div class="stat">
+<strong>∞</strong>
+<span>Possibilities</span>
+</div>
 
-          <div class="mini-stat">
-            <strong>100%</strong>
-            <span>Free</span>
-          </div>
+</div>
 
-          <div class="mini-stat">
-            <strong>24/7</strong>
-            <span>Access</span>
-          </div>
+</div>
 
-        </div>
+</div>
 
-      </div>
 
-    </div>
+<!-- =====================================================
+     HELP
+===================================================== -->
 
+<section id="help">
 
-    <!-- =========================
-         HELP SECTION
-    ========================== -->
+<div class="section-title reveal">
 
-    <section id="help">
+<small>Explore</small>
 
-      <div class="section-title reveal">
+<h2>How Can We Help?</h2>
 
-        <span>Explore</span>
+<p>
+Choose an area and discover useful resources.
+</p>
 
-        <h2>
-          How Can We Help?
-        </h2>
+</div>
 
-        <p>
-          Choose a category and start learning,
-          exploring or solving something useful.
-        </p>
 
-      </div>
+<div class="search reveal">
 
+<input
+id="search"
+type="search"
+placeholder="🔎 Search ZAIDORA..."
+autocomplete="off">
 
-      <div class="search-box reveal">
+</div>
 
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="🔎 Search help categories..."
-          autocomplete="off">
 
-      </div>
+<div class="grid" id="helpGrid">
 
+<article class="card searchable reveal"
+data-search="study education students learning">
 
-      <div class="cards" id="helpCards">
+<div class="card-icon">📚</div>
 
+<h3>Study Help</h3>
 
-        <article class="card help-card reveal"
-                 data-search="study education students notes learning">
+<p>
+Study guidance, learning tips and beginner-friendly
+educational resources.
+</p>
 
-          <div class="icon">📚</div>
+<a href="#learn" class="card-link">
+Learn More →
+</a>
 
-          <h3>
-            Study Help
-          </h3>
+</article>
 
-          <p>
-            Simple learning guidance, study tips
-            and useful educational resources.
-          </p>
 
-          <a href="#contact"
-             class="card-link">
-            Explore →
-          </a>
+<article class="card searchable reveal"
+data-search="coding programming html css javascript python">
 
-        </article>
+<div class="card-icon">💻</div>
 
+<h3>Coding Academy</h3>
 
-        <article class="card help-card reveal"
-                 data-search="coding programming html css python javascript">
+<p>
+Start coding with simple lessons and practical examples.
+</p>
 
-          <div class="icon">💻</div>
+<a href="#coding" class="card-link">
+Start Coding →
+</a>
 
-          <h3>
-            Coding Help
-          </h3>
+</article>
 
-          <p>
-            Learn programming concepts and build
-            your first web and coding projects.
-          </p>
 
-          <a href="#contact"
-             class="card-link">
-            Start Learning →
-          </a>
+<article class="card searchable reveal"
+data-search="career resume skills future">
 
-        </article>
+<div class="card-icon">🎯</div>
 
+<h3>Career Skills</h3>
 
-        <article class="card help-card reveal"
-                 data-search="career resume cv jobs skills">
+<p>
+Build useful skills and prepare yourself for future opportunities.
+</p>
 
-          <div class="icon">📝</div>
+<a href="#contact" class="card-link">
+Explore →
+</a>
 
-          <h3>
-            Career Help
-          </h3>
+</article>
 
-          <p>
-            Beginner-friendly guidance for skills,
-            resumes and future career preparation.
-          </p>
 
-          <a href="#contact"
-             class="card-link">
-            Explore →
-          </a>
+<article class="card searchable reveal"
+data-search="tools calculator converter utility">
 
-        </article>
+<div class="card-icon">🛠️</div>
 
+<h3>Smart Tools</h3>
 
-        <article class="card help-card reveal"
-                 data-search="tools calculator qr converter utility">
+<p>
+Useful browser tools for everyday calculations and tasks.
+</p>
 
-          <div class="icon">🛠️</div>
+<a href="#tools" class="card-link">
+Open Tools →
+</a>
 
-          <h3>
-            Useful Tools
-          </h3>
+</article>
 
-          <p>
-            Small browser-based tools designed to
-            make everyday tasks easier.
-          </p>
 
-          <a href="#tools"
-             class="card-link">
-            Use Tools →
-          </a>
+<article class="card searchable reveal"
+data-search="notes save writing">
 
-        </article>
+<div class="card-icon">📝</div>
 
+<h3>My Notes</h3>
 
-        <article class="card help-card reveal"
-                 data-search="faq questions answers help">
+<p>
+Write and save your notes directly in your browser.
+</p>
 
-          <div class="icon">❓</div>
+<a href="#notes" class="card-link">
+Open Notes →
+</a>
 
-          <h3>
-            FAQ
-          </h3>
+</article>
 
-          <p>
-            Find answers to common questions
-            about learning and using ZAIDORA.
-          </p>
 
-          <a href="#faq"
-             class="card-link">
-            Read FAQ →
-          </a>
+<article class="card searchable reveal"
+data-search="ideas feedback community">
 
-        </article>
+<div class="card-icon">💡</div>
 
+<h3>Ideas</h3>
 
-        <article class="card help-card reveal"
-                 data-search="ideas community feedback suggestion">
+<p>
+Suggest useful features and help make ZAIDORA better.
+</p>
 
-          <div class="icon">💡</div>
+<a href="#contact" class="card-link">
+Share Idea →
+</a>
 
-          <h3>
-            Ideas & Feedback
-          </h3>
+</article>
 
-          <p>
-            Share useful ideas and suggestions that
-            can make ZAIDORA better.
-          </p>
+</div>
 
-          <a href="#contact"
-             class="card-link">
-            Share Idea →
-          </a>
+</section>
 
-        </article>
 
-      </div>
+<!-- =====================================================
+     LEARNING LIBRARY
+===================================================== -->
 
-    </section>
+<section id="learn">
 
+<div class="section-title reveal">
 
-    <!-- =========================
-         TOOLS
-    ========================== -->
+<small>Learn</small>
 
-    <section id="tools">
+<h2>Learning Library</h2>
 
-      <div class="section-title reveal">
+<p>
+Begin with simple lessons and build your knowledge step by step.
+</p>
 
-        <span>Utility</span>
+</div>
 
-        <h2>
-          Quick Calculator
-        </h2>
 
-        <p>
-          A simple calculator that works directly
-          inside your browser.
-        </p>
+<div class="grid">
 
-      </div>
+<article class="card lesson reveal">
 
+<span class="level">BEGINNER</span>
 
-      <div class="tool-box reveal">
+<div class="card-icon">🌐</div>
 
-        <input
-          type="number"
-          id="num1"
-          placeholder="Enter first number">
+<h3>HTML Basics</h3>
 
-        <input
-          type="number"
-          id="num2"
-          placeholder="Enter second number">
+<p>
+Learn the basic structure of a webpage,
+headings, paragraphs, links and images.
+</p>
 
+<button class="btn primary"
+onclick="showLesson('HTML Basics')">
+Open Lesson
+</button>
 
-        <div class="tool-buttons">
+</article>
 
-          <button onclick="calculate('+')">
-            +
-          </button>
 
-          <button onclick="calculate('-')">
-            −
-          </button>
+<article class="card lesson reveal">
 
-          <button onclick="calculate('*')">
-            ×
-          </button>
+<span class="level">BEGINNER</span>
 
-          <button onclick="calculate('/')">
-            ÷
-          </button>
+<div class="card-icon">🎨</div>
 
-        </div>
+<h3>CSS Basics</h3>
 
+<p>
+Learn colors, spacing, layouts, cards,
+buttons and responsive design.
+</p>
 
-        <div id="result">
-          Result
-        </div>
+<button class="btn primary"
+onclick="showLesson('CSS Basics')">
+Open Lesson
+</button>
 
-      </div>
+</article>
 
-    </section>
 
+<article class="card lesson reveal">
 
-    <!-- =========================
-         FAQ
-    ========================== -->
+<span class="level">BEGINNER</span>
 
-    <section id="faq">
+<div class="card-icon">⚡</div>
 
-      <div class="section-title reveal">
+<h3>JavaScript Basics</h3>
 
-        <span>Questions</span>
+<p>
+Understand variables, functions, events
+and simple website interactions.
+</p>
 
-        <h2>
-          Frequently Asked Questions
-        </h2>
+<button class="btn primary"
+onclick="showLesson('JavaScript Basics')">
+Open Lesson
+</button>
 
-      </div>
+</article>
 
 
-      <div class="faq">
+<article class="card lesson reveal">
 
+<span class="level">BEGINNER</span>
 
-        <details class="reveal">
+<div class="card-icon">🐍</div>
 
-          <summary>
-            What is ZAIDORA?
-          </summary>
+<h3>Python Basics</h3>
 
-          <p>
-            ZAIDORA is a learning and helpful-resource
-            platform designed for students, beginners
-            and anyone looking for useful information.
-          </p>
+<p>
+Start learning Python syntax, variables,
+conditions and basic programming logic.
+</p>
 
-        </details>
+<button class="btn primary"
+onclick="showLesson('Python Basics')">
+Open Lesson
+</button>
 
+</article>
 
-        <details class="reveal">
+</div>
 
-          <summary>
-            Is ZAIDORA free?
-          </summary>
+</section>
 
-          <p>
-            Yes. The first version of ZAIDORA is designed
-            to provide free access to its basic resources
-            and browser-based tools.
-          </p>
 
-        </details>
+<!-- =====================================================
+     CODING
+===================================================== -->
 
+<section id="coding">
 
-        <details class="reveal">
+<div class="section-title reveal">
 
-          <summary>
-            Can I learn coding here?
-          </summary>
+<small>Code</small>
 
-          <p>
-            Yes. The platform can provide beginner-friendly
-            HTML, CSS, JavaScript and Python learning
-            resources as the project grows.
-          </p>
+<h2>Mini Coding Lab</h2>
 
-        </details>
+<p>
+A simple example to understand how HTML works.
+</p>
 
+</div>
 
-        <details class="reveal">
 
-          <summary>
-            Can I suggest a new feature?
-          </summary>
+<div class="code-box reveal">
 
-          <p>
-            Absolutely. Feedback can help improve ZAIDORA
-            and make it more useful for visitors.
-          </p>
+<div class="code-head">
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
 
-        </details>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 
-      </div>
+&lt;head&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
 
-    </section>
+&lt;body&gt;
 
+  &lt;h1&gt;Hello ZAIDORA! 🚀&lt;/h1&gt;
 
-    <!-- =========================
-         CONTACT
-    ========================== -->
+  &lt;p&gt;
+    I am learning web development.
+  &lt;/p&gt;
 
-    <section id="contact">
+&lt;/body&gt;
 
-      <div class="contact-box reveal">
+&lt;/html&gt;</pre>
 
-        <h2>
-          Have an Idea? 💡
-        </h2>
+</div>
 
-        <p>
-          ZAIDORA is just getting started.
-          Your ideas can help us decide what useful
-          features should come next.
-        </p>
+<br>
 
-        <a
-          class="btn btn-primary"
-          href="mailto:your-email@example.com">
-          Send Feedback ✉️
-        </a>
+<button class="btn primary"
+onclick="copyCode()">
+📋 Copy Code
+</button>
 
-      </div>
+</section>
 
-    </section>
 
-  </main>
+<!-- =====================================================
+     TOOLS
+===================================================== -->
 
+<section id="tools">
 
-  <!-- =========================
-       FOOTER
-  ========================== -->
+<div class="section-title reveal">
 
-  <footer>
+<small>Utility</small>
 
-    <p>
-      © <span id="year"></span>
-      <strong>ZAIDORA</strong>.
-      Built for Knowledge, Help & Opportunity.
-    </p>
+<h2>Smart Tools</h2>
 
-  </footer>
+<p>
+Simple tools that work directly inside your browser.
+</p>
 
+</div>
 
-  <script>
 
-    /* =========================
-       YEAR
-    ========================== */
+<div class="tools-grid">
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
 
+<!-- CALCULATOR -->
 
-    /* =========================
-       MOBILE MENU
-    ========================== */
+<div class="tool reveal">
 
-    const menuBtn =
-      document.getElementById("menuBtn");
+<h3>🧮 Calculator</h3>
 
-    const navLinks =
-      document.getElementById("navLinks");
+<input
+type="number"
+id="a"
+placeholder="First number">
 
-    menuBtn.addEventListener("click", () => {
+<input
+type="number"
+id="b"
+placeholder="Second number">
 
-      navLinks.classList.toggle("show");
+<div class="buttons">
 
-    });
+<button class="btn secondary"
+onclick="calc('+')">+</button>
 
+<button class="btn secondary"
+onclick="calc('-')">−</button>
 
-    document.querySelectorAll(".nav-links a")
-      .forEach(link => {
+<button class="btn secondary"
+onclick="calc('*')">×</button>
 
-        link.addEventListener("click", () => {
+<button class="btn secondary"
+onclick="calc('/')">÷</button>
 
-          navLinks.classList.remove("show");
+</div>
 
-        });
+<div id="calcResult" class="tool-result">
+Result will appear here.
+</div>
 
-      });
+</div>
 
 
-    /* =========================
-       DARK / LIGHT MODE
-    ========================== */
+<!-- AGE -->
 
-    const themeBtn =
-      document.getElementById("themeBtn");
+<div class="tool reveal">
 
-    const savedTheme =
-      localStorage.getItem("zaidora-theme");
+<h3>🎂 Age Calculator</h3>
 
-    if(savedTheme === "light") {
+<input
+type="date"
+id="birthDate">
 
-      document.body.classList.add("light");
+<button
+class="btn primary"
+onclick="calculateAge()">
+Calculate Age
+</button>
 
-      themeBtn.textContent = "☀️";
+<div
+id="ageResult"
+class="tool-result">
+Your age will appear here.
+</div>
 
+</div>
+
+
+<!-- WORD COUNTER -->
+
+<div class="tool reveal">
+
+<h3>🔢 Word Counter</h3>
+
+<textarea
+id="wordText"
+rows="5"
+placeholder="Type or paste text..."></textarea>
+
+<div
+id="wordResult"
+class="tool-result">
+0 words • 0 characters
+</div>
+
+</div>
+
+
+<!-- BMI EDUCATIONAL -->
+
+<div class="tool reveal">
+
+<h3>📏 Unit Converter</h3>
+
+<input
+type="number"
+id="km"
+placeholder="Kilometers">
+
+<button
+class="btn primary"
+onclick="convertKm()">
+Convert to Miles
+</button>
+
+<div
+id="unitResult"
+class="tool-result">
+Result will appear here.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     NOTES
+===================================================== -->
+
+<section id="notes">
+
+<div class="section-title reveal">
+
+<small>Personal</small>
+
+<h2>My Notes</h2>
+
+<p>
+Your notes are saved locally in this browser.
+</p>
+
+</div>
+
+
+<div class="notes reveal">
+
+<textarea
+id="notesArea"
+placeholder="Write your notes here..."></textarea>
+
+<div class="buttons">
+
+<button
+class="btn primary"
+onclick="saveNotes()">
+💾 Save Notes
+</button>
+
+<button
+class="btn secondary"
+onclick="clearNotes()">
+🗑️ Clear
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     DAILY TIP
+===================================================== -->
+
+<section>
+
+<div class="tip reveal">
+
+<div class="tip-icon">💡</div>
+
+<h2>Daily Knowledge Tip</h2>
+
+<p id="dailyTip">
+Loading today's tip...
+</p>
+
+<button
+class="btn primary"
+onclick="newTip()"
+style="margin-top:22px">
+Next Tip →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section id="faq">
+
+<div class="section-title reveal">
+
+<small>Questions</small>
+
+<h2>Frequently Asked Questions</h2>
+
+</div>
+
+
+<div class="faq">
+
+<details class="reveal">
+
+<summary>
+What is ZAIDORA?
+</summary>
+
+<p>
+ZAIDORA is a learning and useful-resource platform
+created to make knowledge and helpful tools easier to access.
+</p>
+
+</details>
+
+
+<details class="reveal">
+
+<summary>
+Is ZAIDORA free?
+</summary>
+
+<p>
+The current version is designed as a free platform.
+</p>
+
+</details>
+
+
+<details class="reveal">
+
+<summary>
+Can I learn programming here?
+</summary>
+
+<p>
+Yes. ZAIDORA includes beginner-friendly coding content,
+and more lessons can be added as the platform grows.
+</p>
+
+</details>
+
+
+<details class="reveal">
+
+<summary>
+Are my notes uploaded to a server?
+</summary>
+
+<p>
+No. The current Notes feature stores notes locally
+in your browser using localStorage.
+</p>
+
+</details>
+
+
+<details class="reveal">
+
+<summary>
+Can I suggest a feature?
+</summary>
+
+<p>
+Yes. Suggestions can be sent through the contact section.
+</p>
+
+</details>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact">
+
+<div class="contact reveal">
+
+<h2>
+Let's Make ZAIDORA Better 🚀
+</h2>
+
+<p>
+Have an idea for a useful feature, lesson or tool?
+Send your suggestion and help shape the future of ZAIDORA.
+</p>
+
+<a
+href="mailto:your-email@example.com"
+class="btn primary">
+✉️ Send Suggestion
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<p>
+© <span id="year"></span>
+<strong>ZAIDORA</strong>
+</p>
+
+<p style="margin-top:8px">
+Knowledge • Help • Opportunity
+</p>
+
+</footer>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =====================================================
+   YEAR
+===================================================== */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+const menuBtn =
+document.getElementById("menuBtn");
+
+const navLinks =
+document.getElementById("navLinks");
+
+menuBtn.onclick = () => {
+  navLinks.classList.toggle("open");
+};
+
+document.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+  link.onclick = () => {
+    navLinks.classList.remove("open");
+  };
+
+});
+
+
+/* =====================================================
+   THEME
+===================================================== */
+
+const themeBtn =
+document.getElementById("themeBtn");
+
+if(localStorage.getItem("zaidora-theme")==="light"){
+  document.body.classList.add("light");
+  themeBtn.textContent="☀️";
+}
+
+themeBtn.onclick = () => {
+
+  document.body.classList.toggle("light");
+
+  const light =
+  document.body.classList.contains("light");
+
+  themeBtn.textContent =
+  light ? "☀️" : "🌙";
+
+  localStorage.setItem(
+    "zaidora-theme",
+    light ? "light" : "dark"
+  );
+
+};
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+const search =
+document.getElementById("search");
+
+const searchable =
+document.querySelectorAll(".searchable");
+
+search.addEventListener("input",()=>{
+
+  const value =
+  search.value.toLowerCase().trim();
+
+  searchable.forEach(card=>{
+
+    const text =
+    card.dataset.search.toLowerCase();
+
+    card.style.display =
+    text.includes(value) ? "" : "none";
+
+  });
+
+});
+
+
+/* =====================================================
+   CALCULATOR
+===================================================== */
+
+function calc(operator){
+
+  const a =
+  parseFloat(document.getElementById("a").value);
+
+  const b =
+  parseFloat(document.getElementById("b").value);
+
+  const result =
+  document.getElementById("calcResult");
+
+  if(Number.isNaN(a)||Number.isNaN(b)){
+    result.textContent="Please enter both numbers.";
+    return;
+  }
+
+  let answer;
+
+  if(operator==="+") answer=a+b;
+
+  if(operator==="-") answer=a-b;
+
+  if(operator==="*") answer=a*b;
+
+  if(operator==="/"){
+
+    if(b===0){
+      result.textContent="Cannot divide by zero.";
+      return;
     }
 
+    answer=a/b;
 
-    themeBtn.addEventListener("click", () => {
+  }
 
-      document.body.classList.toggle("light");
+  result.textContent="Result: "+answer;
 
-      const light =
-        document.body.classList.contains("light");
-
-      themeBtn.textContent =
-        light ? "☀️" : "🌙";
-
-      localStorage.setItem(
-        "zaidora-theme",
-        light ? "light" : "dark"
-      );
-
-    });
+}
 
 
-    /* =========================
-       SEARCH
-    ========================== */
+/* =====================================================
+   AGE CALCULATOR
+===================================================== */
 
-    const searchInput =
-      document.getElementById("searchInput");
+function calculateAge(){
 
-    const cards =
-      document.querySelectorAll(".help-card");
+  const input =
+  document.getElementById("birthDate").value;
 
+  const result =
+  document.getElementById("ageResult");
 
-    searchInput.addEventListener("input", () => {
+  if(!input){
+    result.textContent="Please select your birth date.";
+    return;
+  }
 
-      const query =
-        searchInput.value.toLowerCase().trim();
+  const birth =
+  new Date(input);
 
+  const today =
+  new Date();
 
-      cards.forEach(card => {
+  let age =
+  today.getFullYear()-birth.getFullYear();
 
-        const text =
-          card.dataset.search.toLowerCase();
+  const month =
+  today.getMonth()-birth.getMonth();
 
-        if(text.includes(query)) {
+  if(
+    month<0 ||
+    (month===0 &&
+     today.getDate()<birth.getDate())
+  ){
+    age--;
+  }
 
-          card.style.display = "";
+  if(age<0){
+    result.textContent="Please enter a valid date.";
+    return;
+  }
 
-        } else {
+  result.textContent=
+  "Age: "+age+" years";
 
-          card.style.display = "none";
-
-        }
-
-      });
-
-    });
-
-
-    /* =========================
-       CALCULATOR
-    ========================== */
-
-    function calculate(operator) {
-
-      const a =
-        parseFloat(document.getElementById("num1").value);
-
-      const b =
-        parseFloat(document.getElementById("num2").value);
-
-      const result =
-        document.getElementById("result");
+}
 
 
-      if(Number.isNaN(a) || Number.isNaN(b)) {
+/* =====================================================
+   WORD COUNTER
+===================================================== */
 
-        result.textContent =
-          "Enter both numbers";
+const wordText =
+document.getElementById("wordText");
 
-        return;
+const wordResult =
+document.getElementById("wordResult");
 
-      }
+wordText.addEventListener("input",()=>{
 
+  const text =
+  wordText.value.trim();
 
-      let answer;
+  const words =
+  text ? text.split(/\s+/).length : 0;
 
+  const chars =
+  wordText.value.length;
 
-      if(operator === "+") {
+  wordResult.textContent =
+  words+" words • "+chars+" characters";
 
-        answer = a + b;
-
-      }
-
-      else if(operator === "-") {
-
-        answer = a - b;
-
-      }
-
-      else if(operator === "*") {
-
-        answer = a * b;
-
-      }
-
-      else if(operator === "/") {
-
-        if(b === 0) {
-
-          result.textContent =
-            "Cannot divide by zero";
-
-          return;
-
-        }
-
-        answer = a / b;
-
-      }
+});
 
 
-      result.textContent =
-        "Result: " + answer;
+/* =====================================================
+   UNIT CONVERTER
+===================================================== */
 
+function convertKm(){
+
+  const km =
+  parseFloat(document.getElementById("km").value);
+
+  const result =
+  document.getElementById("unitResult");
+
+  if(Number.isNaN(km)){
+    result.textContent="Enter kilometers.";
+    return;
+  }
+
+  const miles =
+  km*0.621371;
+
+  result.textContent =
+  km+" km = "+miles.toFixed(3)+" miles";
+
+}
+
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+const notesArea =
+document.getElementById("notesArea");
+
+notesArea.value =
+localStorage.getItem("zaidora-notes") || "";
+
+function saveNotes(){
+
+  localStorage.setItem(
+    "zaidora-notes",
+    notesArea.value
+  );
+
+  toast("Notes saved successfully! 💾");
+
+}
+
+function clearNotes(){
+
+  if(confirm("Clear your notes?")){
+
+    notesArea.value="";
+
+    localStorage.removeItem("zaidora-notes");
+
+    toast("Notes cleared.");
+
+  }
+
+}
+
+
+/* =====================================================
+   DAILY TIPS
+===================================================== */
+
+const tips=[
+
+"Learn one small thing every day. Consistency beats speed.",
+
+"Practice coding by building small projects instead of only watching tutorials.",
+
+"Keep your important learning notes organized so you can revise them easily.",
+
+"Ask questions when you are stuck. Understanding the problem is part of learning.",
+
+"Build skills that solve real problems. Useful skills create useful opportunities.",
+
+"Take breaks while studying. Good learning needs focus and rest.",
+
+"Start small, improve regularly and don't be afraid of mistakes."
+
+];
+
+let tipIndex =
+new Date().getDate()%tips.length;
+
+const dailyTip =
+document.getElementById("dailyTip");
+
+function showTip(){
+  dailyTip.textContent=tips[tipIndex];
+}
+
+function newTip(){
+
+  tipIndex++;
+
+  if(tipIndex>=tips.length)
+    tipIndex=0;
+
+  showTip();
+
+}
+
+showTip();
+
+
+/* =====================================================
+   LESSON POPUP
+===================================================== */
+
+function showLesson(name){
+
+  const lessons={
+
+    "HTML Basics":
+    "HTML creates the structure of a webpage. Start with headings, paragraphs, links, images and sections.",
+
+    "CSS Basics":
+    "CSS controls the appearance of webpages. Learn colors, spacing, fonts, layouts and responsive design.",
+
+    "JavaScript Basics":
+    "JavaScript adds interaction to websites. Begin with variables, functions, conditions and events.",
+
+    "Python Basics":
+    "Python is a beginner-friendly programming language. Start with variables, conditions, loops and functions."
+
+  };
+
+  alert(
+    name+
+    "\\n\\n"+
+    lessons[name]+
+    "\\n\\nMore lessons coming soon to ZAIDORA."
+  );
+
+}
+
+
+/* =====================================================
+   COPY CODE
+===================================================== */
+
+function copyCode(){
+
+  const code =
+`<!DOCTYPE html>
+<html>
+<head>
+  <title>My First Website</title>
+</head>
+<body>
+  <h1>Hello ZAIDORA! 🚀</h1>
+  <p>I am learning web development.</p>
+</body>
+</html>`;
+
+  navigator.clipboard.writeText(code)
+  .then(()=>{
+    toast("Code copied! 📋");
+  })
+  .catch(()=>{
+    toast("Copy failed. Try again.");
+  });
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+function toast(message){
+
+  const box =
+  document.getElementById("toast");
+
+  box.textContent=message;
+
+  box.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer =
+  setTimeout(()=>{
+    box.classList.remove("show");
+  },2500);
+
+}
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+const reveals =
+document.querySelectorAll(".reveal");
+
+const observer =
+new IntersectionObserver(
+entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
     }
 
+  });
 
-    /* =========================
-       SCROLL REVEAL
-    ========================== */
+},
+{
+  threshold:.12
+});
 
-    const revealElements =
-      document.querySelectorAll(".reveal");
-
-
-    const observer =
-      new IntersectionObserver(
-        (entries) => {
-
-          entries.forEach(entry => {
-
-            if(entry.isIntersecting) {
-
-              entry.target.classList.add("active");
-
-            }
-
-          });
-
-        },
-        {
-          threshold: 0.12
-        }
-      );
+reveals.forEach(el=>{
+  observer.observe(el);
+});
 
 
-    revealElements.forEach(element => {
+/* =====================================================
+   MOUSE GLOW
+===================================================== */
 
-      observer.observe(element);
+const glow =
+document.getElementById("glow");
+
+document.addEventListener("mousemove",e=>{
+
+  glow.style.left =
+  e.clientX+"px";
+
+  glow.style.top =
+  e.clientY+"px";
+
+});
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+const canvas =
+document.getElementById("particles");
+
+const ctx =
+canvas.getContext("2d");
+
+let particles=[];
+
+function resize(){
+
+  canvas.width =
+  window.innerWidth;
+
+  canvas.height =
+  window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener(
+"resize",
+resize
+);
+
+function createParticles(){
+
+  particles=[];
+
+  const count =
+  Math.min(
+    70,
+    Math.floor(window.innerWidth/18)
+  );
+
+  for(let i=0;i<count;i++){
+
+    particles.push({
+
+      x:Math.random()*canvas.width,
+
+      y:Math.random()*canvas.height,
+
+      r:Math.random()*1.7+.4,
+
+      dx:(Math.random()-.5)*.35,
+
+      dy:(Math.random()-.5)*.35
 
     });
 
+  }
 
-    /* =========================
-       MOUSE GLOW
-    ========================== */
+}
 
-    const glow =
-      document.getElementById("glow");
+createParticles();
 
+function animate(){
 
-    document.addEventListener("mousemove", (event) => {
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
 
-      glow.style.left =
-        event.clientX + "px";
+  particles.forEach(p=>{
 
-      glow.style.top =
-        event.clientY + "px";
+    p.x+=p.dx;
+    p.y+=p.dy;
 
-    });
+    if(p.x<0)p.x=canvas.width;
+    if(p.x>canvas.width)p.x=0;
 
+    if(p.y<0)p.y=canvas.height;
+    if(p.y>canvas.height)p.y=0;
 
-    /* =========================
-       PARTICLES
-    ========================== */
+    ctx.beginPath();
 
-    const canvas =
-      document.getElementById("particles");
-
-    const ctx =
-      canvas.getContext("2d");
-
-    let particles = [];
-
-
-    function resizeCanvas() {
-
-      canvas.width =
-        window.innerWidth;
-
-      canvas.height =
-        window.innerHeight;
-
-    }
-
-
-    window.addEventListener(
-      "resize",
-      resizeCanvas
+    ctx.arc(
+      p.x,
+      p.y,
+      p.r,
+      0,
+      Math.PI*2
     );
 
-    resizeCanvas();
+    ctx.globalAlpha=.3;
+
+    ctx.fillStyle=
+    document.body.classList.contains("light")
+    ? "#555"
+    : "#fff";
+
+    ctx.fill();
+
+  });
+
+  ctx.globalAlpha=1;
+
+  requestAnimationFrame(animate);
+
+}
+
+animate();
 
 
-    function createParticles() {
+/* =====================================================
+   LESSON COUNTER
+===================================================== */
 
-      particles = [];
+let lessonNumber=0;
 
-      const count =
-        Math.min(
-          70,
-          Math.floor(window.innerWidth / 18)
-        );
+const lessonCounter =
+document.getElementById("lessonsCount");
 
+setInterval(()=>{
 
-      for(let i = 0; i < count; i++) {
+  if(lessonNumber<4){
+    lessonNumber++;
+    lessonCounter.textContent=lessonNumber;
+  }
 
-        particles.push({
-
-          x: Math.random() * canvas.width,
-
-          y: Math.random() * canvas.height,
-
-          radius: Math.random() * 1.8 + .4,
-
-          speedX:
-            (Math.random() - .5) * .35,
-
-          speedY:
-            (Math.random() - .5) * .35
-
-        });
-
-      }
-
-    }
+},350);
 
 
-    createParticles();
+/* =====================================================
+   KEYBOARD SHORTCUT
+===================================================== */
 
+document.addEventListener("keydown",e=>{
 
-    function animateParticles() {
+  if(e.key==="/" &&
+     document.activeElement.tagName!=="INPUT" &&
+     document.activeElement.tagName!=="TEXTAREA"){
 
-      ctx.clearRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
+    e.preventDefault();
 
+    search.focus();
 
-      particles.forEach(p => {
+  }
 
-        p.x += p.speedX;
+});
 
-        p.y += p.speedY;
-
-
-        if(p.x < 0)
-          p.x = canvas.width;
-
-        if(p.x > canvas.width)
-          p.x = 0;
-
-        if(p.y < 0)
-          p.y = canvas.height;
-
-        if(p.y > canvas.height)
-          p.y = 0;
-
-
-        ctx.beginPath();
-
-        ctx.arc(
-          p.x,
-          p.y,
-          p.radius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.globalAlpha = .35;
-
-        ctx.fillStyle =
-          document.body.classList.contains("light")
-            ? "#555"
-            : "#fff";
-
-        ctx.fill();
-
-      });
-
-
-      ctx.globalAlpha = 1;
-
-      requestAnimationFrame(
-        animateParticles
-      );
-
-    }
-
-
-    animateParticles();
-
-
-    window.addEventListener(
-      "resize",
-      createParticles
-    );
-
-  </script>
+</script>
 
 </body>
 </html>
